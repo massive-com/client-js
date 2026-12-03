@@ -10890,7 +10890,7 @@ export interface ListOptionsContracts200ResponseResultsInner {
      */
     'underlying_ticker'?: string;
     /**
-     * What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1). Missing on other contracts for now.
+     * What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1), index on index binary options (like XSPBW, MRTBW and NDXB). Missing on other contracts for now.
      */
     'underlying_type'?: ListOptionsContracts200ResponseResultsInnerUnderlyingTypeEnum;
 }
@@ -10910,7 +10910,8 @@ export enum ListOptionsContracts200ResponseResultsInnerTypeEnum {
 }
 export enum ListOptionsContracts200ResponseResultsInnerUnderlyingTypeEnum {
     Kpi = 'kpi',
-    Equity = 'equity'
+    Equity = 'equity',
+    Index = 'index'
 }
 
 export interface ListOptionsContracts200ResponseResultsInnerAdditionalUnderlyingsInner {

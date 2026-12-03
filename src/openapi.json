@@ -51299,10 +51299,11 @@
                             "type": "string"
                           },
                           "underlying_type": {
-                            "description": "What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1). Missing on other contracts for now.",
+                            "description": "What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1), index on index binary options (like XSPBW, MRTBW and NDXB). Missing on other contracts for now.",
                             "enum": [
                               "kpi",
-                              "equity"
+                              "equity",
+                              "index"
                             ],
                             "type": "string"
                           }
@@ -51530,10 +51531,11 @@
                           "type": "string"
                         },
                         "underlying_type": {
-                          "description": "What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1). Missing on other contracts for now.",
+                          "description": "What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1), index on index binary options (like XSPBW, MRTBW and NDXB). Missing on other contracts for now.",
                           "enum": [
                             "kpi",
-                            "equity"
+                            "equity",
+                            "index"
                           ],
                           "type": "string"
                         }
