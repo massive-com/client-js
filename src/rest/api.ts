@@ -5389,25 +5389,25 @@ export interface GetOptionsChain200ResponseResultsInner {
     'underlying_asset': GetSnapshots200ResponseResultsInnerUnderlyingAsset;
 }
 /**
- * The most recent daily bar for this contract.
+ * The daily bar for this contract in the current trading session.  Values describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. On a trading day, a contract that has not traded yet reports `volume: 0` and `previous_close`, with the other fields omitted. On a weekend or market holiday, the bar from the last trading session is returned.
  */
 export interface GetOptionsChain200ResponseResultsInnerDay {
     /**
      * The value of the price change for the contract from the previous trading day.
      */
-    'change': number;
+    'change'?: number;
     /**
      * The percent of the price change for the contract from the previous trading day.
      */
-    'change_percent': number;
+    'change_percent'?: number;
     /**
      * The closing price for the contract of the day.
      */
-    'close': number;
+    'close'?: number;
     /**
      * The highest price for the contract of the day.
      */
-    'high': number;
+    'high'?: number;
     /**
      * The nanosecond timestamp of when this information was updated.
      */
@@ -5415,23 +5415,23 @@ export interface GetOptionsChain200ResponseResultsInnerDay {
     /**
      * The lowest price for the contract of the day.
      */
-    'low': number;
+    'low'?: number;
     /**
      * The open price for the contract of the day.
      */
-    'open': number;
+    'open'?: number;
     /**
-     * The closing price for the contract of previous trading day.
+     * The closing price for the contract of previous trading day. It is retained across the daily session rollover, and is absent only for a contract with no completed prior session.
      */
-    'previous_close': number;
+    'previous_close'?: number;
     /**
-     * The trading volume for the contract of the day.
+     * The trading volume for the contract of the day. A value of 0 means the contract has not traded yet in the current session.
      */
-    'volume': number;
+    'volume'?: number;
     /**
      * The trading volume weighted average price for the contract of the day.
      */
-    'vwap': number;
+    'vwap'?: number;
 }
 /**
  * The details for this contract.
@@ -6955,7 +6955,7 @@ export enum GetSnapshots200ResponseResultsInnerLastTradeTimeframeEnum {
 }
 
 /**
- * Comprehensive trading session metrics, detailing price changes, trading volume, and key price points (open, close, high, low) for the asset within the current trading day. Includes specific changes during early, regular, and late trading periods to enable detailed performance analysis and trend tracking.  Values describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. For stocks snapshots, an asset that has not traded yet this session reports `volume: 0` with the price and change fields omitted rather than reported as 0.  During early trading on stocks snapshots, `volume` and `price` track the session as it happens, but `open`, `high`, `low`, `close` and `vwap` are omitted until the regular session opens, as those report official session prices. They appear from the open and remain through late trading.  For options snapshots, the early, regular and late trading changes use these sessions: early trading from 7:30 to 9:30 AM ET, the regular session from 9:30 AM to 4:00 PM ET (4:15 PM ET for some products, such as SPY and SPX options), and late trading from the end of the regular session to 5:00 PM ET. Only trades marked with the extended hours condition (EXHT, 248) count as early or late trading. Cboe\'s extended trading hours program covers selected equity options, so other contracts do not get an early or late trading change. Index options, such as SPX, SPXW and XSP, get the regular trading change only. A change field is omitted when the contract has no trade in that session on the current trading day, or when the price it is measured against is missing. A change of 0 is returned as 0.
+ * Comprehensive trading session metrics, detailing price changes, trading volume, and key price points (open, close, high, low) for the asset within the current trading day. Includes specific changes during early, regular, and late trading periods to enable detailed performance analysis and trend tracking.  Values describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. For stocks and options snapshots, an asset that has not traded yet this session reports `volume: 0` with the price and change fields omitted rather than reported as 0. On a weekend or market holiday, options snapshots return the values from the last trading session.  During early trading on stocks snapshots, `volume` and `price` track the session as it happens, but `open`, `high`, `low`, `close` and `vwap` are omitted until the regular session opens, as those report official session prices. They appear from the open and remain through late trading.  For options snapshots, the early, regular and late trading changes use these sessions: early trading from 7:30 to 9:30 AM ET, the regular session from 9:30 AM to 4:00 PM ET (4:15 PM ET for some products, such as SPY and SPX options), and late trading from the end of the regular session to 5:00 PM ET. Only trades marked with the extended hours condition (EXHT, 248) count as early or late trading. Cboe\'s extended trading hours program covers selected equity options, so other contracts do not get an early or late trading change. Index options, such as SPX, SPXW and XSP, get the regular trading change only. A change field is omitted when the contract has no trade in that session on the current trading day, or when the price it is measured against is missing. A change of 0 is returned as 0.
  */
 export interface GetSnapshots200ResponseResultsInnerSession {
     /**
@@ -10890,7 +10890,7 @@ export interface ListOptionsContracts200ResponseResultsInner {
      */
     'underlying_ticker'?: string;
     /**
-     * What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1). Missing on other contracts for now.
+     * What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1), index on index binary options (like XSPBW, MRTBW and NDXB). Missing on other contracts for now.
      */
     'underlying_type'?: ListOptionsContracts200ResponseResultsInnerUnderlyingTypeEnum;
 }
@@ -10910,7 +10910,8 @@ export enum ListOptionsContracts200ResponseResultsInnerTypeEnum {
 }
 export enum ListOptionsContracts200ResponseResultsInnerUnderlyingTypeEnum {
     Kpi = 'kpi',
-    Equity = 'equity'
+    Equity = 'equity',
+    Index = 'index'
 }
 
 export interface ListOptionsContracts200ResponseResultsInnerAdditionalUnderlyingsInner {
