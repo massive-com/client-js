@@ -5389,25 +5389,25 @@ export interface GetOptionsChain200ResponseResultsInner {
     'underlying_asset': GetSnapshots200ResponseResultsInnerUnderlyingAsset;
 }
 /**
- * The most recent daily bar for this contract.
+ * The daily bar for this contract in the current trading session.  Values describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. On a trading day, a contract that has not traded yet reports `volume: 0` and `previous_close`, with the other fields omitted. On a weekend or market holiday, the bar from the last trading session is returned.
  */
 export interface GetOptionsChain200ResponseResultsInnerDay {
     /**
      * The value of the price change for the contract from the previous trading day.
      */
-    'change': number;
+    'change'?: number;
     /**
      * The percent of the price change for the contract from the previous trading day.
      */
-    'change_percent': number;
+    'change_percent'?: number;
     /**
      * The closing price for the contract of the day.
      */
-    'close': number;
+    'close'?: number;
     /**
      * The highest price for the contract of the day.
      */
-    'high': number;
+    'high'?: number;
     /**
      * The nanosecond timestamp of when this information was updated.
      */
@@ -5415,23 +5415,23 @@ export interface GetOptionsChain200ResponseResultsInnerDay {
     /**
      * The lowest price for the contract of the day.
      */
-    'low': number;
+    'low'?: number;
     /**
      * The open price for the contract of the day.
      */
-    'open': number;
+    'open'?: number;
     /**
-     * The closing price for the contract of previous trading day.
+     * The closing price for the contract of previous trading day. It is retained across the daily session rollover, and is absent only for a contract with no completed prior session.
      */
-    'previous_close': number;
+    'previous_close'?: number;
     /**
-     * The trading volume for the contract of the day.
+     * The trading volume for the contract of the day. A value of 0 means the contract has not traded yet in the current session.
      */
-    'volume': number;
+    'volume'?: number;
     /**
      * The trading volume weighted average price for the contract of the day.
      */
-    'vwap': number;
+    'vwap'?: number;
 }
 /**
  * The details for this contract.
@@ -6203,6 +6203,159 @@ export interface GetOptionsV1Exchanges200ResponseResultsInner {
      */
     'url'?: string;
 }
+export interface GetOptionsV1FlexTrades200Response {
+    /**
+     * If present, this value can be used to fetch the next page.
+     */
+    'next_url'?: string;
+    /**
+     * A request id assigned by the server.
+     */
+    'request_id': string;
+    /**
+     * The results for this request.
+     */
+    'results': Array<GetOptionsV1FlexTrades200ResponseResultsInner>;
+    /**
+     * The status of this request\'s response.
+     */
+    'status': GetOptionsV1FlexTrades200ResponseStatusEnum;
+}
+
+export enum GetOptionsV1FlexTrades200ResponseStatusEnum {
+    Ok = 'OK'
+}
+
+export interface GetOptionsV1FlexTrades200ResponseResultsInner {
+    /**
+     * On an ADJ or ADJ% print, the id of the intraday print it adjusts.
+     */
+    'adjusts_id'?: string;
+    /**
+     * On a cancel, the id of the print it cancels. Always omitted for now: Cboe, the only exchange parsed so far, publishes no FLEX cancels.
+     */
+    'cancels_id'?: string;
+    /**
+     * The OCC clearing symbol as printed (e.g. 4SPY). Omitted on package headers.
+     */
+    'clearing_symbol'?: string;
+    /**
+     * The underlying closing price on an ADJ or ADJ% print.
+     */
+    'closing_price'?: number;
+    /**
+     * Possible values: call, put. Omitted on package headers.
+     */
+    'contract_type'?: string;
+    /**
+     * The trade date (formatted as YYYY-MM-DD).
+     */
+    'date'?: string;
+    /**
+     * The delta of a DAC or ADJ print.
+     */
+    'delta'?: number;
+    /**
+     * The strike price converted to dollars on an ADJ% print.
+     */
+    'dollar_strike_price'?: number;
+    /**
+     * The number of package legs that are stock trades, not reported as FLEX prints. Set on package headers only.
+     */
+    'equity_leg_count'?: number;
+    /**
+     * The exchange ID. See Exchanges mapping for details.
+     */
+    'exchange': number;
+    /**
+     * Possible values: american, european. Omitted on a package header whose legs mix exercise styles.
+     */
+    'exercise_style'?: string;
+    /**
+     * The contract expiration date (formatted as YYYY-MM-DD). Omitted on package headers.
+     */
+    'expiration_date'?: string;
+    /**
+     * The final dollar premium of an ADJ or ADJ% print: price + (closing_price - reference_price) * delta for ADJ, the printed dollar price for ADJ%. Omitted when the per-leg result is not a real premium: on legs of packages where the exchange printed the same ±1 package delta on every leg, and when the result is negative.
+     */
+    'final_price'?: number;
+    /**
+     * The unique identifier for this print, composed of the SIP timestamp and the sequence number. Matches the id of the admin message it was parsed from.
+     */
+    'id': string;
+    /**
+     * The total number of legs in the package, including standard (listed) option and equity legs that are not printed as FLEX text. Set on package headers and legs.
+     */
+    'leg_count'?: number;
+    /**
+     * The position of the leg in its package, starting at 1. Set on package legs only.
+     */
+    'leg_number'?: number;
+    /**
+     * The administrative message text as distributed by OPRA.
+     */
+    'message': string;
+    /**
+     * Whether the print reports a trade or cancels one. Possible values: last_sale, cancel.
+     */
+    'message_type'?: string;
+    /**
+     * The id of the package header. Set on package headers and their legs, including the after-close ADJ print of a leg. When the exchange prints the same header twice and splits the legs between the copies, only the first header is returned and all legs carry its id.
+     */
+    'package_id'?: string;
+    /**
+     * The premium as printed. On a package header, the net package price, which may be negative.
+     */
+    'price'?: number;
+    /**
+     * How price and strike_price are expressed. Possible values: dollars, percent (of the underlying\'s closing value). Omitted on package headers.
+     */
+    'price_format'?: string;
+    /**
+     * Possible values: standard, delta_adjusted_initial (an intraday DAC print), delta_adjusted_final (the after-close ADJ print of a DAC trade), percent_adjusted (the after-close ADJ% print of a percent trade). Omitted on package headers.
+     */
+    'price_type'?: string;
+    /**
+     * Possible values: single_leg (a standalone FLEX trade), package (the header of a multi-leg package, carrying the net package price), package_leg (one FLEX leg of a package).
+     */
+    'record_type': string;
+    /**
+     * The underlying reference price of a DAC or ADJ print.
+     */
+    'reference_price'?: number;
+    /**
+     * True if this record was retransmitted. Omitted when false.
+     */
+    'retransmission'?: boolean;
+    /**
+     * The sequence number represents the sequence in which admin events happened. These are increasing and unique, but will not always be sequential.
+     */
+    'sequence_number': number;
+    /**
+     * Possible values: am, pm, asian. Omitted on a package header whose legs mix settlements, or that does not print a settlement.
+     */
+    'settlement'?: string;
+    /**
+     * The number of contracts. On a package header, the package quantity; a leg\'s size may differ from it in ratio packages.
+     */
+    'size'?: number;
+    /**
+     * The number of package legs that are standard (listed) options, reported as regular trades rather than FLEX prints. Set on package headers only.
+     */
+    'standard_leg_count'?: number;
+    /**
+     * The strike price, in dollars, or in percent of the underlying close when price_format is percent. Omitted on package headers.
+     */
+    'strike_price'?: number;
+    /**
+     * The SIP timestamp in Unix nanoseconds.
+     */
+    'timestamp': number;
+    /**
+     * The underlying symbol as printed by the exchange. Omitted on a package header whose legs are on different underlyings.
+     */
+    'underlying_ticker'?: string;
+}
 export interface GetOptionsV1OpenInterest200Response {
     /**
      * If present, this value can be used to fetch the next page.
@@ -6955,7 +7108,7 @@ export enum GetSnapshots200ResponseResultsInnerLastTradeTimeframeEnum {
 }
 
 /**
- * Comprehensive trading session metrics, detailing price changes, trading volume, and key price points (open, close, high, low) for the asset within the current trading day. Includes specific changes during early, regular, and late trading periods to enable detailed performance analysis and trend tracking.  Values describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. For stocks snapshots, an asset that has not traded yet this session reports `volume: 0` with the price and change fields omitted rather than reported as 0.  During early trading on stocks snapshots, `volume` and `price` track the session as it happens, but `open`, `high`, `low`, `close` and `vwap` are omitted until the regular session opens, as those report official session prices. They appear from the open and remain through late trading.  For options snapshots, the early, regular and late trading changes use these sessions: early trading from 7:30 to 9:30 AM ET, the regular session from 9:30 AM to 4:00 PM ET (4:15 PM ET for some products, such as SPY and SPX options), and late trading from the end of the regular session to 5:00 PM ET. Only trades marked with the extended hours condition (EXHT, 248) count as early or late trading. Cboe\'s extended trading hours program covers selected equity options, so other contracts do not get an early or late trading change. Index options, such as SPX, SPXW and XSP, get the regular trading change only. A change field is omitted when the contract has no trade in that session on the current trading day, or when the price it is measured against is missing. A change of 0 is returned as 0.
+ * Comprehensive trading session metrics, detailing price changes, trading volume, and key price points (open, close, high, low) for the asset within the current trading day. Includes specific changes during early, regular, and late trading periods to enable detailed performance analysis and trend tracking.  Values describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. For stocks and options snapshots, an asset that has not traded yet this session reports `volume: 0` with the price and change fields omitted rather than reported as 0. On a weekend or market holiday, options snapshots return the values from the last trading session.  During early trading on stocks snapshots, `volume` and `price` track the session as it happens, but `open`, `high`, `low`, `close` and `vwap` are omitted until the regular session opens, as those report official session prices. They appear from the open and remain through late trading.  For options snapshots, the early, regular and late trading changes use these sessions: early trading from 7:30 to 9:30 AM ET, the regular session from 9:30 AM to 4:00 PM ET (4:15 PM ET for some products, such as SPY and SPX options), and late trading from the end of the regular session to 5:00 PM ET. Only trades marked with the extended hours condition (EXHT, 248) count as early or late trading. Cboe\'s extended trading hours program covers selected equity options, so other contracts do not get an early or late trading change. Index options, such as SPX, SPXW and XSP, get the regular trading change only. A change field is omitted when the contract has no trade in that session on the current trading day, or when the price it is measured against is missing. A change of 0 is returned as 0.
  */
 export interface GetSnapshots200ResponseResultsInnerSession {
     /**
@@ -10890,7 +11043,7 @@ export interface ListOptionsContracts200ResponseResultsInner {
      */
     'underlying_ticker'?: string;
     /**
-     * What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1). Missing on other contracts for now.
+     * What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1), index on index binary options (like XSPBW, MRTBW and NDXB). Missing on other contracts for now.
      */
     'underlying_type'?: ListOptionsContracts200ResponseResultsInnerUnderlyingTypeEnum;
 }
@@ -10910,7 +11063,8 @@ export enum ListOptionsContracts200ResponseResultsInnerTypeEnum {
 }
 export enum ListOptionsContracts200ResponseResultsInnerUnderlyingTypeEnum {
     Kpi = 'kpi',
-    Equity = 'equity'
+    Equity = 'equity',
+    Index = 'index'
 }
 
 export interface ListOptionsContracts200ResponseResultsInnerAdditionalUnderlyingsInner {
@@ -20386,6 +20540,83 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * FLEX option trades parsed from OPRA administrative messages, with multi-leg packages, delta-adjusted-at-close (DAC) adjustments and cancels linked. One record per FLEX print. Cboe (exchange 302) only for now.
+         * @param {string} [timestamp] The SIP timestamp in Unix nanoseconds. Value must be an integer timestamp in nanoseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [timestampGt] Filter greater than the value. Value must be an integer timestamp in nanoseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [timestampGte] Filter greater than or equal to the value. Value must be an integer timestamp in nanoseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [timestampLt] Filter less than the value. Value must be an integer timestamp in nanoseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [timestampLte] Filter less than or equal to the value. Value must be an integer timestamp in nanoseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [underlyingTicker] The underlying symbol as printed by the exchange. Omitted on a package header whose legs are on different underlyings.
+         * @param {string} [underlyingTickerAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {number} [limit] Limit the maximum number of results returned. Defaults to \&#39;1000\&#39; if not specified. The maximum allowed limit is \&#39;50000\&#39;.
+         * @param {string} [sort] A comma separated list of sort columns. For each column, append \&#39;.asc\&#39; or \&#39;.desc\&#39; to specify the sort direction. The sort column defaults to \&#39;timestamp\&#39; if not specified. The sort order defaults to \&#39;asc\&#39; if not specified.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getOptionsV1FlexTrades: async (timestamp?: string, timestampGt?: string, timestampGte?: string, timestampLt?: string, timestampLte?: string, underlyingTicker?: string, underlyingTickerAnyOf?: string, limit?: number, sort?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/options/v1/flex-trades`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication apiKey required
+            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
+
+            if (timestamp !== undefined) {
+                localVarQueryParameter['timestamp'] = timestamp;
+            }
+
+            if (timestampGt !== undefined) {
+                localVarQueryParameter['timestamp.gt'] = timestampGt;
+            }
+
+            if (timestampGte !== undefined) {
+                localVarQueryParameter['timestamp.gte'] = timestampGte;
+            }
+
+            if (timestampLt !== undefined) {
+                localVarQueryParameter['timestamp.lt'] = timestampLt;
+            }
+
+            if (timestampLte !== undefined) {
+                localVarQueryParameter['timestamp.lte'] = timestampLte;
+            }
+
+            if (underlyingTicker !== undefined) {
+                localVarQueryParameter['underlying_ticker'] = underlyingTicker;
+            }
+
+            if (underlyingTickerAnyOf !== undefined) {
+                localVarQueryParameter['underlying_ticker.any_of'] = underlyingTickerAnyOf;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (sort !== undefined) {
+                localVarQueryParameter['sort'] = sort;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Daily open interest for every US options contract as reported by OPRA, one row per contract per trading day, with the contract\'s underlying, type, expiration and strike.
          * @param {string} [ticker] The options ticker symbol (e.g., O:SPY260123C00687000).
          * @param {string} [tickerAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
@@ -29444,6 +29675,26 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * FLEX option trades parsed from OPRA administrative messages, with multi-leg packages, delta-adjusted-at-close (DAC) adjustments and cancels linked. One record per FLEX print. Cboe (exchange 302) only for now.
+         * @param {string} [timestamp] The SIP timestamp in Unix nanoseconds. Value must be an integer timestamp in nanoseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [timestampGt] Filter greater than the value. Value must be an integer timestamp in nanoseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [timestampGte] Filter greater than or equal to the value. Value must be an integer timestamp in nanoseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [timestampLt] Filter less than the value. Value must be an integer timestamp in nanoseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [timestampLte] Filter less than or equal to the value. Value must be an integer timestamp in nanoseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [underlyingTicker] The underlying symbol as printed by the exchange. Omitted on a package header whose legs are on different underlyings.
+         * @param {string} [underlyingTickerAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {number} [limit] Limit the maximum number of results returned. Defaults to \&#39;1000\&#39; if not specified. The maximum allowed limit is \&#39;50000\&#39;.
+         * @param {string} [sort] A comma separated list of sort columns. For each column, append \&#39;.asc\&#39; or \&#39;.desc\&#39; to specify the sort direction. The sort column defaults to \&#39;timestamp\&#39; if not specified. The sort order defaults to \&#39;asc\&#39; if not specified.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getOptionsV1FlexTrades(timestamp?: string, timestampGt?: string, timestampGte?: string, timestampLt?: string, timestampLte?: string, underlyingTicker?: string, underlyingTickerAnyOf?: string, limit?: number, sort?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<GetOptionsV1FlexTrades200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getOptionsV1FlexTrades(timestamp, timestampGt, timestampGte, timestampLt, timestampLte, underlyingTicker, underlyingTickerAnyOf, limit, sort, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DefaultApi.getOptionsV1FlexTrades']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Daily open interest for every US options contract as reported by OPRA, one row per contract per trading day, with the contract\'s underlying, type, expiration and strike.
          * @param {string} [ticker] The options ticker symbol (e.g., O:SPY260123C00687000).
          * @param {string} [tickerAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
@@ -32000,6 +32251,15 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          */
         getOptionsV1Exchanges(requestParameters: DefaultApiGetOptionsV1ExchangesRequest = {}, options?: RawAxiosRequestConfig): Promise<GetOptionsV1Exchanges200Response> {
             return localVarFp.getOptionsV1Exchanges(requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * FLEX option trades parsed from OPRA administrative messages, with multi-leg packages, delta-adjusted-at-close (DAC) adjustments and cancels linked. One record per FLEX print. Cboe (exchange 302) only for now.
+         * @param {DefaultApiGetOptionsV1FlexTradesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getOptionsV1FlexTrades(requestParameters: DefaultApiGetOptionsV1FlexTradesRequest = {}, options?: RawAxiosRequestConfig): Promise<GetOptionsV1FlexTrades200Response> {
+            return localVarFp.getOptionsV1FlexTrades(requestParameters.timestamp, requestParameters.timestampGt, requestParameters.timestampGte, requestParameters.timestampLt, requestParameters.timestampLte, requestParameters.underlyingTicker, requestParameters.underlyingTickerAnyOf, requestParameters.limit, requestParameters.sort, options).then((request) => request(axios, basePath));
         },
         /**
          * Daily open interest for every US options contract as reported by OPRA, one row per contract per trading day, with the contract\'s underlying, type, expiration and strike.
@@ -40966,6 +41226,76 @@ export interface DefaultApiGetOptionsV1ExchangesRequest {
 }
 
 /**
+ * Request parameters for getOptionsV1FlexTrades operation in DefaultApi.
+ * @export
+ * @interface DefaultApiGetOptionsV1FlexTradesRequest
+ */
+export interface DefaultApiGetOptionsV1FlexTradesRequest {
+    /**
+     * The SIP timestamp in Unix nanoseconds. Value must be an integer timestamp in nanoseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetOptionsV1FlexTrades
+     */
+    readonly timestamp?: string
+
+    /**
+     * Filter greater than the value. Value must be an integer timestamp in nanoseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetOptionsV1FlexTrades
+     */
+    readonly timestampGt?: string
+
+    /**
+     * Filter greater than or equal to the value. Value must be an integer timestamp in nanoseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetOptionsV1FlexTrades
+     */
+    readonly timestampGte?: string
+
+    /**
+     * Filter less than the value. Value must be an integer timestamp in nanoseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetOptionsV1FlexTrades
+     */
+    readonly timestampLt?: string
+
+    /**
+     * Filter less than or equal to the value. Value must be an integer timestamp in nanoseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetOptionsV1FlexTrades
+     */
+    readonly timestampLte?: string
+
+    /**
+     * The underlying symbol as printed by the exchange. Omitted on a package header whose legs are on different underlyings.
+     * @type {string}
+     * @memberof DefaultApiGetOptionsV1FlexTrades
+     */
+    readonly underlyingTicker?: string
+
+    /**
+     * Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+     * @type {string}
+     * @memberof DefaultApiGetOptionsV1FlexTrades
+     */
+    readonly underlyingTickerAnyOf?: string
+
+    /**
+     * Limit the maximum number of results returned. Defaults to \&#39;1000\&#39; if not specified. The maximum allowed limit is \&#39;50000\&#39;.
+     * @type {number}
+     * @memberof DefaultApiGetOptionsV1FlexTrades
+     */
+    readonly limit?: number
+
+    /**
+     * A comma separated list of sort columns. For each column, append \&#39;.asc\&#39; or \&#39;.desc\&#39; to specify the sort direction. The sort column defaults to \&#39;timestamp\&#39; if not specified. The sort order defaults to \&#39;asc\&#39; if not specified.
+     * @type {string}
+     * @memberof DefaultApiGetOptionsV1FlexTrades
+     */
+    readonly sort?: string
+}
+
+/**
  * Request parameters for getOptionsV1OpenInterest operation in DefaultApi.
  * @export
  * @interface DefaultApiGetOptionsV1OpenInterestRequest
@@ -49278,6 +49608,17 @@ export class DefaultApi extends BaseAPI {
      */
     public getOptionsV1Exchanges(requestParameters: DefaultApiGetOptionsV1ExchangesRequest = {}, options?: RawAxiosRequestConfig) {
         return DefaultApiFp(this.configuration).getOptionsV1Exchanges(requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * FLEX option trades parsed from OPRA administrative messages, with multi-leg packages, delta-adjusted-at-close (DAC) adjustments and cancels linked. One record per FLEX print. Cboe (exchange 302) only for now.
+     * @param {DefaultApiGetOptionsV1FlexTradesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DefaultApi
+     */
+    public getOptionsV1FlexTrades(requestParameters: DefaultApiGetOptionsV1FlexTradesRequest = {}, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).getOptionsV1FlexTrades(requestParameters.timestamp, requestParameters.timestampGt, requestParameters.timestampGte, requestParameters.timestampLt, requestParameters.timestampLte, requestParameters.underlyingTicker, requestParameters.underlyingTickerAnyOf, requestParameters.limit, requestParameters.sort, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
