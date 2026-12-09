@@ -19517,6 +19517,379 @@
         "x-massive-field-selection": true
       }
     },
+    "/options/v1/flex-trades": {
+      "get": {
+        "description": "FLEX option trades parsed from OPRA administrative messages, with multi-leg packages, delta-adjusted-at-close (DAC) adjustments and cancels linked. One record per FLEX print. Cboe (exchange 302) only for now.",
+        "operationId": "get_options_v1_flex-trades",
+        "parameters": [
+          {
+            "description": "The SIP timestamp in Unix nanoseconds. Value must be an integer timestamp in nanoseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "timestamp",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than the value. Value must be an integer timestamp in nanoseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "timestamp.gt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than or equal to the value. Value must be an integer timestamp in nanoseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "timestamp.gte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than the value. Value must be an integer timestamp in nanoseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "timestamp.lt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than or equal to the value. Value must be an integer timestamp in nanoseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "timestamp.lte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The underlying symbol as printed by the exchange. Omitted on a package header whose legs are on different underlyings.",
+            "in": "query",
+            "name": "underlying_ticker",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter equal to any of the values. Multiple values can be specified by using a comma separated list.",
+            "in": "query",
+            "name": "underlying_ticker.any_of",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Limit the maximum number of results returned. Defaults to '1000' if not specified. The maximum allowed limit is '50000'.",
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 1000,
+              "maximum": 50000,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "A comma separated list of sort columns. For each column, append '.asc' or '.desc' to specify the sort direction. The sort column defaults to 'timestamp' if not specified. The sort order defaults to 'asc' if not specified.",
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "default": "timestamp.asc",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "next_url": "https://api.massive.com/options/v1/flex-trades?cursor=YXA9dGltZXN0YW1wPTE3OTI3ODM5NjM5MTA4ODMyNjImbGltaXQ9MiZzb3J0PXRpbWVzdGFtcC5hc2M",
+                  "request_id": "4c2a9e7b1f3d4a8e9b0c6d5e2f1a3b7c",
+                  "results": [
+                    {
+                      "date": "2026-10-23",
+                      "equity_leg_count": 0,
+                      "exchange": 302,
+                      "exercise_style": "european",
+                      "id": "1792783963910878813-2685285569",
+                      "leg_count": 4,
+                      "message": "TEXT CFLEX SPY LST PM EUR 4 LEGS 3 @ 756.61",
+                      "message_type": "last_sale",
+                      "package_id": "1792783963910878813-2685285569",
+                      "price": 756.61,
+                      "record_type": "package",
+                      "sequence_number": 2685285569,
+                      "settlement": "pm",
+                      "size": 3,
+                      "standard_leg_count": 0,
+                      "timestamp": 1792783963910878700,
+                      "underlying_ticker": "SPY"
+                    },
+                    {
+                      "clearing_symbol": "4SPY",
+                      "contract_type": "call",
+                      "date": "2026-10-23",
+                      "delta": 1,
+                      "exchange": 302,
+                      "exercise_style": "european",
+                      "expiration_date": "2027-06-30",
+                      "id": "1792783963910883262-2685285570",
+                      "leg_count": 4,
+                      "leg_number": 1,
+                      "message": "TEXT CFLEX SPY LST 5.60C PM EUR 06/30/2027 3 @ 749.92 4SPY DAC 1.0000 760.94",
+                      "message_type": "last_sale",
+                      "package_id": "1792783963910878813-2685285569",
+                      "price": 749.92,
+                      "price_format": "dollars",
+                      "price_type": "delta_adjusted_initial",
+                      "record_type": "package_leg",
+                      "reference_price": 760.94,
+                      "sequence_number": 2685285570,
+                      "settlement": "pm",
+                      "size": 3,
+                      "strike_price": 5.6,
+                      "timestamp": 1792783963910883300,
+                      "underlying_ticker": "SPY"
+                    }
+                  ],
+                  "status": "OK"
+                },
+                "schema": {
+                  "properties": {
+                    "next_url": {
+                      "description": "If present, this value can be used to fetch the next page.",
+                      "type": "string"
+                    },
+                    "request_id": {
+                      "description": "A request id assigned by the server.",
+                      "type": "string"
+                    },
+                    "results": {
+                      "description": "The results for this request.",
+                      "items": {
+                        "properties": {
+                          "adjusts_id": {
+                            "description": "On an ADJ or ADJ% print, the id of the intraday print it adjusts.",
+                            "type": "string"
+                          },
+                          "cancels_id": {
+                            "description": "On a cancel, the id of the print it cancels. Always omitted for now: Cboe, the only exchange parsed so far, publishes no FLEX cancels.",
+                            "type": "string"
+                          },
+                          "clearing_symbol": {
+                            "description": "The OCC clearing symbol as printed (e.g. 4SPY). Omitted on package headers.",
+                            "type": "string"
+                          },
+                          "closing_price": {
+                            "description": "The underlying closing price on an ADJ or ADJ% print.",
+                            "format": "double",
+                            "type": "number"
+                          },
+                          "contract_type": {
+                            "description": "Possible values: call, put. Omitted on package headers.",
+                            "type": "string"
+                          },
+                          "date": {
+                            "description": "The trade date (formatted as YYYY-MM-DD).",
+                            "format": "date",
+                            "type": "string"
+                          },
+                          "delta": {
+                            "description": "The delta of a DAC or ADJ print.",
+                            "format": "double",
+                            "type": "number"
+                          },
+                          "dollar_strike_price": {
+                            "description": "The strike price converted to dollars on an ADJ% print.",
+                            "format": "double",
+                            "type": "number"
+                          },
+                          "equity_leg_count": {
+                            "description": "The number of package legs that are stock trades, not reported as FLEX prints. Set on package headers only.",
+                            "format": "int32",
+                            "type": "integer"
+                          },
+                          "exchange": {
+                            "description": "The exchange ID. See Exchanges mapping for details.",
+                            "format": "int32",
+                            "type": "integer"
+                          },
+                          "exercise_style": {
+                            "description": "Possible values: american, european. Omitted on a package header whose legs mix exercise styles.",
+                            "type": "string"
+                          },
+                          "expiration_date": {
+                            "description": "The contract expiration date (formatted as YYYY-MM-DD). Omitted on package headers.",
+                            "format": "date",
+                            "type": "string"
+                          },
+                          "final_price": {
+                            "description": "The final dollar premium of an ADJ or ADJ% print: price + (closing_price - reference_price) * delta for ADJ, the printed dollar price for ADJ%. Omitted when the per-leg result is not a real premium: on legs of packages where the exchange printed the same ±1 package delta on every leg, and when the result is negative.",
+                            "format": "double",
+                            "type": "number"
+                          },
+                          "id": {
+                            "description": "The unique identifier for this print, composed of the SIP timestamp and the sequence number. Matches the id of the admin message it was parsed from.",
+                            "type": "string"
+                          },
+                          "leg_count": {
+                            "description": "The total number of legs in the package, including standard (listed) option and equity legs that are not printed as FLEX text. Set on package headers and legs.",
+                            "format": "int32",
+                            "type": "integer"
+                          },
+                          "leg_number": {
+                            "description": "The position of the leg in its package, starting at 1. Set on package legs only.",
+                            "format": "int32",
+                            "type": "integer"
+                          },
+                          "message": {
+                            "description": "The administrative message text as distributed by OPRA.",
+                            "type": "string"
+                          },
+                          "message_type": {
+                            "description": "Whether the print reports a trade or cancels one. Possible values: last_sale, cancel.",
+                            "type": "string"
+                          },
+                          "package_id": {
+                            "description": "The id of the package header. Set on package headers and their legs, including the after-close ADJ print of a leg. When the exchange prints the same header twice and splits the legs between the copies, only the first header is returned and all legs carry its id.",
+                            "type": "string"
+                          },
+                          "price": {
+                            "description": "The premium as printed. On a package header, the net package price, which may be negative.",
+                            "format": "double",
+                            "type": "number"
+                          },
+                          "price_format": {
+                            "description": "How price and strike_price are expressed. Possible values: dollars, percent (of the underlying's closing value). Omitted on package headers.",
+                            "type": "string"
+                          },
+                          "price_type": {
+                            "description": "Possible values: standard, delta_adjusted_initial (an intraday DAC print), delta_adjusted_final (the after-close ADJ print of a DAC trade), percent_adjusted (the after-close ADJ% print of a percent trade). Omitted on package headers.",
+                            "type": "string"
+                          },
+                          "record_type": {
+                            "description": "Possible values: single_leg (a standalone FLEX trade), package (the header of a multi-leg package, carrying the net package price), package_leg (one FLEX leg of a package).",
+                            "type": "string"
+                          },
+                          "reference_price": {
+                            "description": "The underlying reference price of a DAC or ADJ print.",
+                            "format": "double",
+                            "type": "number"
+                          },
+                          "retransmission": {
+                            "description": "True if this record was retransmitted. Omitted when false.",
+                            "type": "boolean"
+                          },
+                          "sequence_number": {
+                            "description": "The sequence number represents the sequence in which admin events happened. These are increasing and unique, but will not always be sequential.",
+                            "format": "int64",
+                            "type": "integer"
+                          },
+                          "settlement": {
+                            "description": "Possible values: am, pm, asian. Omitted on a package header whose legs mix settlements, or that does not print a settlement.",
+                            "type": "string"
+                          },
+                          "size": {
+                            "description": "The number of contracts. On a package header, the package quantity; a leg's size may differ from it in ratio packages.",
+                            "format": "int64",
+                            "type": "integer"
+                          },
+                          "standard_leg_count": {
+                            "description": "The number of package legs that are standard (listed) options, reported as regular trades rather than FLEX prints. Set on package headers only.",
+                            "format": "int32",
+                            "type": "integer"
+                          },
+                          "strike_price": {
+                            "description": "The strike price, in dollars, or in percent of the underlying close when price_format is percent. Omitted on package headers.",
+                            "format": "double",
+                            "type": "number"
+                          },
+                          "timestamp": {
+                            "description": "The SIP timestamp in Unix nanoseconds.",
+                            "format": "int64",
+                            "type": "integer"
+                          },
+                          "underlying_ticker": {
+                            "description": "The underlying symbol as printed by the exchange. Omitted on a package header whose legs are on different underlyings.",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "timestamp",
+                          "sequence_number",
+                          "exchange",
+                          "record_type",
+                          "message"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "status": {
+                      "description": "The status of this request's response.",
+                      "enum": [
+                        "OK"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "request_id",
+                    "results"
+                  ],
+                  "type": "object"
+                }
+              },
+              "application/vnd.apache.arrow.file": {
+                "schema": {
+                  "description": "An Apache Arrow IPC file. Its record batch columns match the fields of the entries in the JSON response's `results` array."
+                }
+              }
+            },
+            "description": "A list of results."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "description": "A message describing the source of the error.",
+                      "type": "string"
+                    },
+                    "request_id": {
+                      "description": "A request id assigned by the server.",
+                      "type": "string"
+                    },
+                    "status": {
+                      "description": "The status of this request's response.",
+                      "enum": [
+                        "ERROR"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "request_id",
+                    "error"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "An error message."
+          }
+        },
+        "tags": [
+          "default"
+        ],
+        "x-massive-field-selection": true
+      }
+    },
     "/options/v1/open-interest": {
       "get": {
         "description": "Daily open interest for every US options contract as reported by OPRA, one row per contract per trading day, with the contract's underlying, type, expiration and strike.",
@@ -51299,10 +51672,11 @@
                             "type": "string"
                           },
                           "underlying_type": {
-                            "description": "What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1). Missing on other contracts for now.",
+                            "description": "What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1), index on index binary options (like XSPBW, MRTBW and NDXB). Missing on other contracts for now.",
                             "enum": [
                               "kpi",
-                              "equity"
+                              "equity",
+                              "index"
                             ],
                             "type": "string"
                           }
@@ -51530,10 +51904,11 @@
                           "type": "string"
                         },
                         "underlying_type": {
-                          "description": "What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1). Missing on other contracts for now.",
+                          "description": "What the contract is based on: kpi on Cboe KPI binary options, equity on NYSE American equity binary options (roots that start with B1), index on index binary options (like XSPBW, MRTBW and NDXB). Missing on other contracts for now.",
                           "enum": [
                             "kpi",
-                            "equity"
+                            "equity",
+                            "index"
                           ],
                           "type": "string"
                         }
@@ -53305,7 +53680,7 @@
                             "type": "number"
                           },
                           "session": {
-                            "description": "Comprehensive trading session metrics, detailing price changes, trading volume, and key price points (open, close, high, low) for the asset within the current trading day. Includes specific changes during early, regular, and late trading periods to enable detailed performance analysis and trend tracking.\n\nValues describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. For stocks snapshots, an asset that has not traded yet this session reports `volume: 0` with the price and change fields omitted rather than reported as 0.\n\nDuring early trading on stocks snapshots, `volume` and `price` track the session as it happens, but `open`, `high`, `low`, `close` and `vwap` are omitted until the regular session opens, as those report official session prices. They appear from the open and remain through late trading.\n\nFor options snapshots, the early, regular and late trading changes use these sessions: early trading from 7:30 to 9:30 AM ET, the regular session from 9:30 AM to 4:00 PM ET (4:15 PM ET for some products, such as SPY and SPX options), and late trading from the end of the regular session to 5:00 PM ET. Only trades marked with the extended hours condition (EXHT, 248) count as early or late trading. Cboe's extended trading hours program covers selected equity options, so other contracts do not get an early or late trading change. Index options, such as SPX, SPXW and XSP, get the regular trading change only. A change field is omitted when the contract has no trade in that session on the current trading day, or when the price it is measured against is missing. A change of 0 is returned as 0.",
+                            "description": "Comprehensive trading session metrics, detailing price changes, trading volume, and key price points (open, close, high, low) for the asset within the current trading day. Includes specific changes during early, regular, and late trading periods to enable detailed performance analysis and trend tracking.\n\nValues describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. For stocks and options snapshots, an asset that has not traded yet this session reports `volume: 0` with the price and change fields omitted rather than reported as 0. On a weekend or market holiday, options snapshots return the values from the last trading session.\n\nDuring early trading on stocks snapshots, `volume` and `price` track the session as it happens, but `open`, `high`, `low`, `close` and `vwap` are omitted until the regular session opens, as those report official session prices. They appear from the open and remain through late trading.\n\nFor options snapshots, the early, regular and late trading changes use these sessions: early trading from 7:30 to 9:30 AM ET, the regular session from 9:30 AM to 4:00 PM ET (4:15 PM ET for some products, such as SPY and SPX options), and late trading from the end of the regular session to 5:00 PM ET. Only trades marked with the extended hours condition (EXHT, 248) count as early or late trading. Cboe's extended trading hours program covers selected equity options, so other contracts do not get an early or late trading change. Index options, such as SPX, SPXW and XSP, get the regular trading change only. A change field is omitted when the contract has no trade in that session on the current trading day, or when the price it is measured against is missing. A change of 0 is returned as 0.",
                             "properties": {
                               "change": {
                                 "description": "The value of the price change for the asset from the previous trading day.",
@@ -54106,7 +54481,7 @@
                             "type": "number"
                           },
                           "day": {
-                            "description": "The most recent daily bar for this contract.",
+                            "description": "The daily bar for this contract in the current trading session.\n\nValues describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. On a trading day, a contract that has not traded yet reports `volume: 0` and `previous_close`, with the other fields omitted. On a weekend or market holiday, the bar from the last trading session is returned.",
                             "properties": {
                               "change": {
                                 "description": "The value of the price change for the contract from the previous trading day.",
@@ -54148,12 +54523,12 @@
                                 "type": "number"
                               },
                               "previous_close": {
-                                "description": "The closing price for the contract of previous trading day.",
+                                "description": "The closing price for the contract of previous trading day. It is retained across the daily session rollover, and is absent only for a contract with no completed prior session.",
                                 "format": "double",
                                 "type": "number"
                               },
                               "volume": {
-                                "description": "The trading volume for the contract of the day.",
+                                "description": "The trading volume for the contract of the day. A value of 0 means the contract has not traded yet in the current session.",
                                 "format": "double",
                                 "type": "number"
                               },
@@ -54164,17 +54539,6 @@
                                 "x-polygon-go-id": "VWAP"
                               }
                             },
-                            "required": [
-                              "open",
-                              "high",
-                              "low",
-                              "close",
-                              "previous_close",
-                              "volume",
-                              "vwap",
-                              "change_percent",
-                              "change"
-                            ],
                             "type": "object",
                             "x-polygon-go-type": {
                               "name": "Day"
@@ -54647,7 +55011,7 @@
                           "type": "number"
                         },
                         "day": {
-                          "description": "The most recent daily bar for this contract.",
+                          "description": "The daily bar for this contract in the current trading session.\n\nValues describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. On a trading day, a contract that has not traded yet reports `volume: 0` and `previous_close`, with the other fields omitted. On a weekend or market holiday, the bar from the last trading session is returned.",
                           "properties": {
                             "change": {
                               "description": "The value of the price change for the contract from the previous trading day.",
@@ -54689,12 +55053,12 @@
                               "type": "number"
                             },
                             "previous_close": {
-                              "description": "The closing price for the contract of previous trading day.",
+                              "description": "The closing price for the contract of previous trading day. It is retained across the daily session rollover, and is absent only for a contract with no completed prior session.",
                               "format": "double",
                               "type": "number"
                             },
                             "volume": {
-                              "description": "The trading volume for the contract of the day.",
+                              "description": "The trading volume for the contract of the day. A value of 0 means the contract has not traded yet in the current session.",
                               "format": "double",
                               "type": "number"
                             },
@@ -54705,17 +55069,6 @@
                               "x-polygon-go-id": "VWAP"
                             }
                           },
-                          "required": [
-                            "open",
-                            "high",
-                            "low",
-                            "close",
-                            "previous_close",
-                            "volume",
-                            "vwap",
-                            "change_percent",
-                            "change"
-                          ],
                           "type": "object",
                           "x-polygon-go-type": {
                             "name": "Day"
