@@ -22,7 +22,27 @@ export interface IIndexValueEvent {
   t: number; // Timestamp ( Unix MS )
 }
 
+// Indices business feeds. Business customers open one connection per licensed
+// feed, on wss://business.massive.com (real-time) or
+// wss://delayed-business.massive.com (15-minute delayed). Individual plans use
+// the combined feed, so they pass no feed.
+export const IndicesFeed = {
+  CboeMain: "cboe-main",
+  CboeCGI: "cboe-cgi",
+  CboeFTSE: "cboe-ftse",
+  CboeMSCI: "cboe-msci",
+  CboeCCCY: "cboe-cccy",
+  CboeINAV: "cboe-inav",
+  CboeMorningstar: "cboe-mstar",
+  NasdaqGIDS: "nasdaq-gids",
+  CMEDowJones: "cme-dow-jones",
+} as const;
+
+export type IndicesFeed = typeof IndicesFeed[keyof typeof IndicesFeed];
+
 export const getIndicesWebsocket = (
   apiKey: string,
-  apiBase = "wss://socket.massive.com"
-): websocket.w3cwebsocket => getWsClient(`${apiBase}/indices`, apiKey);
+  apiBase = "wss://socket.massive.com",
+  feed?: IndicesFeed
+): websocket.w3cwebsocket =>
+  getWsClient(`${apiBase}/indices${feed ? `/${feed}` : ""}`, apiKey);

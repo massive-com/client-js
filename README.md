@@ -180,6 +180,20 @@ stocksWS.onmessage = ({response}) => {
 
 stocksWS.send({ action: "subscribe", params: "T.MSFT" });
 ```
+### Indices for business
+
+Indices business customers open one connection per licensed feed. Pass the feed to `indices()`, with `wss://business.massive.com` for real-time or `wss://delayed-business.massive.com` for 15-minute delayed:
+
+```javascript
+import { websocketClient, IndicesFeed } from "@massive.com/client-js";
+const client = websocketClient(process.env.MASSIVE_API_KEY, 'wss://business.massive.com');
+
+const cboeMainWS = client.indices(IndicesFeed.CboeMain);     // wss://business.massive.com/indices/cboe-main
+const nasdaqWS = client.indices(IndicesFeed.NasdaqGIDS);     // wss://business.massive.com/indices/nasdaq-gids
+```
+
+Subscriptions are unchanged (`V.I:SPX`, `AM.I:NDX`). Send each one on the connection for the feed the index belongs to. Without a feed, `indices()` connects to the combined `/indices` feed used by individual plans.
+
 See [full examples](./examples/websocket/) for more details on how to use this client effectively.
 
 ## Developing the client
