@@ -6555,6 +6555,522 @@
         "x-massive-field-selection": true
       }
     },
+    "/benzinga/v1/calls": {
+      "get": {
+        "description": "Earnings and conference calls from Benzinga, one row per call with its current details: title, company, fiscal period, schedule and status, kept current as Benzinga updates them.",
+        "operationId": "get_benzinga_v1_calls",
+        "parameters": [
+          {
+            "description": "The stock ticker symbol for the company associated with the conference call.",
+            "in": "query",
+            "name": "ticker",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter equal to any of the values. Multiple values can be specified by using a comma separated list.",
+            "in": "query",
+            "name": "ticker.any_of",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than the value.",
+            "in": "query",
+            "name": "ticker.gt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than or equal to the value.",
+            "in": "query",
+            "name": "ticker.gte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than the value.",
+            "in": "query",
+            "name": "ticker.lt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than or equal to the value.",
+            "in": "query",
+            "name": "ticker.lte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The unique identifier used by Benzinga for the conference call.",
+            "in": "query",
+            "name": "benzinga_call_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter equal to any of the values. Multiple values can be specified by using a comma separated list.",
+            "in": "query",
+            "name": "benzinga_call_id.any_of",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than the value.",
+            "in": "query",
+            "name": "benzinga_call_id.gt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than or equal to the value.",
+            "in": "query",
+            "name": "benzinga_call_id.gte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than the value.",
+            "in": "query",
+            "name": "benzinga_call_id.lt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than or equal to the value.",
+            "in": "query",
+            "name": "benzinga_call_id.lte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.",
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "enum": [
+                "scheduled",
+                "started",
+                "in_progress",
+                "live_completed",
+                "completed",
+                "failed",
+                "invalid",
+                "link_extraction_failed"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter equal to any of the values. Multiple values can be specified by using a comma separated list.",
+            "in": "query",
+            "name": "status.any_of",
+            "schema": {
+              "enum": [
+                "scheduled",
+                "started",
+                "in_progress",
+                "live_completed",
+                "completed",
+                "failed",
+                "invalid",
+                "link_extraction_failed"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "The timestamp (formatted as an ISO 8601 timestamp) when the conference call starts or started, as Benzinga reports it; a future time for a scheduled call. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "start_time",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "start_time.gt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "start_time.gte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "start_time.lt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "start_time.lte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The timestamp (formatted as an ISO 8601 timestamp, UTC, microsecond precision) when Massive received this version of the call from Benzinga. A newer version of the call has a later value; delivering the same version again keeps its original time. Benzinga's own update time is not this value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "last_updated",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "last_updated.gt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "last_updated.gte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "last_updated.lt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "last_updated.lte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The fiscal year the call covers. Value must be an integer.",
+            "in": "query",
+            "name": "fiscal_year",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter greater than the value. Value must be an integer.",
+            "in": "query",
+            "name": "fiscal_year.gt",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter greater than or equal to the value. Value must be an integer.",
+            "in": "query",
+            "name": "fiscal_year.gte",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter less than the value. Value must be an integer.",
+            "in": "query",
+            "name": "fiscal_year.lt",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter less than or equal to the value. Value must be an integer.",
+            "in": "query",
+            "name": "fiscal_year.lte",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "The fiscal period the call covers.",
+            "in": "query",
+            "name": "fiscal_period",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter equal to any of the values. Multiple values can be specified by using a comma separated list.",
+            "in": "query",
+            "name": "fiscal_period.any_of",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than the value.",
+            "in": "query",
+            "name": "fiscal_period.gt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than or equal to the value.",
+            "in": "query",
+            "name": "fiscal_period.gte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than the value.",
+            "in": "query",
+            "name": "fiscal_period.lt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than or equal to the value.",
+            "in": "query",
+            "name": "fiscal_period.lte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Limit the maximum number of results returned. Defaults to '100' if not specified. The maximum allowed limit is '1000'.",
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 100,
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "A comma separated list of sort columns. For each column, append '.asc' or '.desc' to specify the sort direction. The sort column defaults to 'start_time' if not specified. The sort order defaults to 'desc' if not specified.",
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "default": "start_time.desc",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "count": 1,
+                  "request_id": 1,
+                  "results": [
+                    {
+                      "benzinga_call_id": "6a0000000000000000000001",
+                      "call_title": "Example Corp Q3 2026 Earnings Call",
+                      "company_name": "Example Corp",
+                      "created": "2026-11-06T12:00:00Z",
+                      "description": "Example Corp third quarter 2026 results.",
+                      "duration": 58,
+                      "end_time": "2026-11-13T15:58:20Z",
+                      "exchange": "NASDAQ",
+                      "fiscal_period": "Q3",
+                      "fiscal_year": 2026,
+                      "headline": "Example Corp reports higher quarterly revenue and raises full-year guidance.",
+                      "last_updated": "2026-11-13T16:05:12Z",
+                      "start_time": "2026-11-13T15:00:00Z",
+                      "status": "completed",
+                      "ticker": "EXMP",
+                      "webcast_url": "https://example.com/webcast/exmp-q3-2026"
+                    }
+                  ],
+                  "status": "OK"
+                },
+                "schema": {
+                  "properties": {
+                    "next_url": {
+                      "description": "If present, this value can be used to fetch the next page.",
+                      "type": "string"
+                    },
+                    "request_id": {
+                      "description": "A request id assigned by the server.",
+                      "type": "string"
+                    },
+                    "results": {
+                      "description": "The results for this request.",
+                      "items": {
+                        "properties": {
+                          "benzinga_call_id": {
+                            "description": "The unique identifier used by Benzinga for the conference call.",
+                            "type": "string"
+                          },
+                          "call_title": {
+                            "description": "The title of the conference call or earnings event.",
+                            "type": "string"
+                          },
+                          "company_name": {
+                            "description": "The name of the company holding the conference call.",
+                            "type": "string"
+                          },
+                          "created": {
+                            "description": "The timestamp (formatted as an ISO 8601 timestamp) when Benzinga created the call record.",
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "description": {
+                            "description": "Additional descriptive information about the conference call.",
+                            "type": "string"
+                          },
+                          "duration": {
+                            "description": "The duration of the conference call in minutes.",
+                            "format": "int64",
+                            "type": "integer"
+                          },
+                          "end_time": {
+                            "description": "The timestamp (formatted as an ISO 8601 timestamp) when the conference call ended, or null while it has not ended.",
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "exchange": {
+                            "description": "The exchange where the company's stock is listed.",
+                            "type": "string"
+                          },
+                          "fiscal_period": {
+                            "description": "The fiscal period the call covers.",
+                            "type": "string"
+                          },
+                          "fiscal_year": {
+                            "description": "The fiscal year the call covers.",
+                            "format": "int64",
+                            "type": "integer"
+                          },
+                          "headline": {
+                            "description": "A concise headline or summary describing the key themes and outcomes of the conference call.",
+                            "type": "string"
+                          },
+                          "last_updated": {
+                            "description": "The timestamp (formatted as an ISO 8601 timestamp, UTC, microsecond precision) when Massive received this version of the call from Benzinga. A newer version of the call has a later value; delivering the same version again keeps its original time. Benzinga's own update time is not this value.",
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "start_time": {
+                            "description": "The timestamp (formatted as an ISO 8601 timestamp) when the conference call starts or started, as Benzinga reports it; a future time for a scheduled call.",
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "status": {
+                            "description": "The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.",
+                            "type": "string"
+                          },
+                          "ticker": {
+                            "description": "The stock ticker symbol for the company associated with the conference call.",
+                            "type": "string"
+                          },
+                          "webcast_url": {
+                            "description": "The URL to the live webcast or recording of the conference call.",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "benzinga_call_id",
+                          "last_updated"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "status": {
+                      "description": "The status of this request's response.",
+                      "enum": [
+                        "OK"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "request_id",
+                    "results"
+                  ],
+                  "type": "object"
+                }
+              },
+              "application/vnd.apache.arrow.file": {
+                "schema": {
+                  "description": "An Apache Arrow IPC file. Its record batch columns match the fields of the entries in the JSON response's `results` array."
+                }
+              }
+            },
+            "description": "A list of results."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "description": "A message describing the source of the error.",
+                      "type": "string"
+                    },
+                    "request_id": {
+                      "description": "A request id assigned by the server.",
+                      "type": "string"
+                    },
+                    "status": {
+                      "description": "The status of this request's response.",
+                      "enum": [
+                        "ERROR"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "request_id",
+                    "error"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "An error message."
+          }
+        },
+        "tags": [
+          "default"
+        ],
+        "x-massive-field-selection": true
+      }
+    },
     "/benzinga/v1/consensus-ratings/{ticker}": {
       "get": {
         "description": "A comprehensive financial consensus ratings table that aggregates analyst recommendations and price targets for individual stock tickers, capturing detailed rating breakdowns and statistical insights.",
@@ -8903,6 +9419,649 @@
                             "type": "string"
                           }
                         },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "status": {
+                      "description": "The status of this request's response.",
+                      "enum": [
+                        "OK"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "request_id",
+                    "results"
+                  ],
+                  "type": "object"
+                }
+              },
+              "application/vnd.apache.arrow.file": {
+                "schema": {
+                  "description": "An Apache Arrow IPC file. Its record batch columns match the fields of the entries in the JSON response's `results` array."
+                }
+              }
+            },
+            "description": "A list of results."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "description": "A message describing the source of the error.",
+                      "type": "string"
+                    },
+                    "request_id": {
+                      "description": "A request id assigned by the server.",
+                      "type": "string"
+                    },
+                    "status": {
+                      "description": "The status of this request's response.",
+                      "enum": [
+                        "ERROR"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "request_id",
+                    "error"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "An error message."
+          }
+        },
+        "tags": [
+          "default"
+        ],
+        "x-massive-field-selection": true
+      }
+    },
+    "/benzinga/v1/transcripts": {
+      "get": {
+        "description": "Earnings and conference call transcripts from Benzinga, one row per transcript of each call's current version (live and final transcripts when both exist), with call details and confidence scores, kept current as Benzinga updates them.",
+        "operationId": "get_benzinga_v1_transcripts",
+        "parameters": [
+          {
+            "description": "The stock ticker symbol for the company associated with the conference call.",
+            "in": "query",
+            "name": "ticker",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter equal to any of the values. Multiple values can be specified by using a comma separated list.",
+            "in": "query",
+            "name": "ticker.any_of",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than the value.",
+            "in": "query",
+            "name": "ticker.gt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than or equal to the value.",
+            "in": "query",
+            "name": "ticker.gte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than the value.",
+            "in": "query",
+            "name": "ticker.lt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than or equal to the value.",
+            "in": "query",
+            "name": "ticker.lte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The unique identifier used by Benzinga for the conference call.",
+            "in": "query",
+            "name": "benzinga_call_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter equal to any of the values. Multiple values can be specified by using a comma separated list.",
+            "in": "query",
+            "name": "benzinga_call_id.any_of",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than the value.",
+            "in": "query",
+            "name": "benzinga_call_id.gt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than or equal to the value.",
+            "in": "query",
+            "name": "benzinga_call_id.gte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than the value.",
+            "in": "query",
+            "name": "benzinga_call_id.lt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than or equal to the value.",
+            "in": "query",
+            "name": "benzinga_call_id.lte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The mode of transcription. Possible values: live (transcribed in real time during the call), non_live (transcribed from the recording after the call ended), or null.",
+            "in": "query",
+            "name": "transcription_mode",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter equal to any of the values. Multiple values can be specified by using a comma separated list.",
+            "in": "query",
+            "name": "transcription_mode.any_of",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than the value.",
+            "in": "query",
+            "name": "transcription_mode.gt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than or equal to the value.",
+            "in": "query",
+            "name": "transcription_mode.gte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than the value.",
+            "in": "query",
+            "name": "transcription_mode.lt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than or equal to the value.",
+            "in": "query",
+            "name": "transcription_mode.lte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.",
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "enum": [
+                "scheduled",
+                "started",
+                "in_progress",
+                "live_completed",
+                "completed",
+                "failed",
+                "invalid",
+                "link_extraction_failed"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter equal to any of the values. Multiple values can be specified by using a comma separated list.",
+            "in": "query",
+            "name": "status.any_of",
+            "schema": {
+              "enum": [
+                "scheduled",
+                "started",
+                "in_progress",
+                "live_completed",
+                "completed",
+                "failed",
+                "invalid",
+                "link_extraction_failed"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "The timestamp (formatted as an ISO 8601 timestamp) when the conference call starts or started, as Benzinga reports it; a future time for a scheduled call. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "start_time",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "start_time.gt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "start_time.gte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "start_time.lt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "start_time.lte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The timestamp (formatted as an ISO 8601 timestamp, UTC, microsecond precision) when Massive received this version of the call's transcripts from Benzinga. A newer version (a growing live transcript, a final transcript, a correction) has a later value; delivering the same version again keeps its original time. Benzinga's own update time is not this value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "last_updated",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "last_updated.gt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "last_updated.gte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "last_updated.lt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').",
+            "in": "query",
+            "name": "last_updated.lte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The fiscal year the call covers. Value must be an integer.",
+            "in": "query",
+            "name": "fiscal_year",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter greater than the value. Value must be an integer.",
+            "in": "query",
+            "name": "fiscal_year.gt",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter greater than or equal to the value. Value must be an integer.",
+            "in": "query",
+            "name": "fiscal_year.gte",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter less than the value. Value must be an integer.",
+            "in": "query",
+            "name": "fiscal_year.lt",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter less than or equal to the value. Value must be an integer.",
+            "in": "query",
+            "name": "fiscal_year.lte",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "The fiscal period the call covers.",
+            "in": "query",
+            "name": "fiscal_period",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter equal to any of the values. Multiple values can be specified by using a comma separated list.",
+            "in": "query",
+            "name": "fiscal_period.any_of",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than the value.",
+            "in": "query",
+            "name": "fiscal_period.gt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter greater than or equal to the value.",
+            "in": "query",
+            "name": "fiscal_period.gte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than the value.",
+            "in": "query",
+            "name": "fiscal_period.lt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter less than or equal to the value.",
+            "in": "query",
+            "name": "fiscal_period.lte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Limit the maximum number of results returned. Defaults to '10' if not specified. The maximum allowed limit is '100'.",
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "A comma separated list of sort columns. For each column, append '.asc' or '.desc' to specify the sort direction. The sort column defaults to 'start_time' if not specified. The sort order defaults to 'desc' if not specified.",
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "default": "start_time.desc",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "count": 1,
+                  "request_id": 1,
+                  "results": [
+                    {
+                      "benzinga_call_id": "6a0000000000000000000001",
+                      "benzinga_transcript_id": "00000000-0000-4000-8000-000000000001",
+                      "call_title": "Example Corp Q3 2026 Earnings Call",
+                      "company_name": "Example Corp",
+                      "confidence_score": 0.95,
+                      "created": "2026-11-06T12:00:00Z",
+                      "description": "Example Corp third quarter 2026 results.",
+                      "duration": 58,
+                      "end_time": "2026-11-13T15:58:20Z",
+                      "exchange": "NASDAQ",
+                      "fiscal_period": "Q3",
+                      "fiscal_year": 2026,
+                      "headline": "Example Corp reports higher quarterly revenue and raises full-year guidance.",
+                      "language": "en-US",
+                      "last_updated": "2026-11-13T16:05:12Z",
+                      "segments": [
+                        {
+                          "confidence": 0.97,
+                          "end_time": "6480",
+                          "segment_id": 0,
+                          "sentiment": 0.5,
+                          "speaker": "Operator",
+                          "start_time": "160",
+                          "text": "Good morning and welcome to the Example Corp third quarter call."
+                        },
+                        {
+                          "confidence": 0.95,
+                          "end_time": "12040",
+                          "segment_id": 1,
+                          "sentiment": 0.8,
+                          "speaker": "Jane Doe",
+                          "start_time": "6720",
+                          "text": "Revenue grew in every region..."
+                        }
+                      ],
+                      "start_time": "2026-11-13T15:00:00Z",
+                      "status": "completed",
+                      "ticker": "EXMP",
+                      "transcript_text": "Good morning and welcome to the Example Corp third quarter call. Revenue grew in every region...",
+                      "transcription_mode": "non_live",
+                      "webcast_url": "https://example.com/webcast/exmp-q3-2026"
+                    }
+                  ],
+                  "status": "OK"
+                },
+                "schema": {
+                  "properties": {
+                    "next_url": {
+                      "description": "If present, this value can be used to fetch the next page.",
+                      "type": "string"
+                    },
+                    "request_id": {
+                      "description": "A request id assigned by the server.",
+                      "type": "string"
+                    },
+                    "results": {
+                      "description": "The results for this request.",
+                      "items": {
+                        "properties": {
+                          "benzinga_call_id": {
+                            "description": "The unique identifier used by Benzinga for the conference call.",
+                            "type": "string"
+                          },
+                          "benzinga_transcript_id": {
+                            "description": "The identifier used by Benzinga for the transcript of this call.",
+                            "type": "string"
+                          },
+                          "call_title": {
+                            "description": "The title of the conference call or earnings event.",
+                            "type": "string"
+                          },
+                          "company_name": {
+                            "description": "The name of the company holding the conference call.",
+                            "type": "string"
+                          },
+                          "confidence_score": {
+                            "description": "The confidence score of the transcription, ranging from 0 to 1.",
+                            "format": "double",
+                            "type": "number"
+                          },
+                          "created": {
+                            "description": "The timestamp (formatted as an ISO 8601 timestamp) when Benzinga created the call record.",
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "description": {
+                            "description": "Additional descriptive information about the conference call.",
+                            "type": "string"
+                          },
+                          "duration": {
+                            "description": "The duration of the conference call in minutes.",
+                            "format": "int64",
+                            "type": "integer"
+                          },
+                          "end_time": {
+                            "description": "The timestamp (formatted as an ISO 8601 timestamp) when the conference call ended, or null while it has not ended.",
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "exchange": {
+                            "description": "The exchange where the company's stock is listed.",
+                            "type": "string"
+                          },
+                          "fiscal_period": {
+                            "description": "The fiscal period the call covers.",
+                            "type": "string"
+                          },
+                          "fiscal_year": {
+                            "description": "The fiscal year the call covers.",
+                            "format": "int64",
+                            "type": "integer"
+                          },
+                          "headline": {
+                            "description": "A concise headline or summary describing the key themes and outcomes of the conference call.",
+                            "type": "string"
+                          },
+                          "language": {
+                            "description": "The language code of the transcript (e.g., en-US for US English).",
+                            "type": "string"
+                          },
+                          "last_updated": {
+                            "description": "The timestamp (formatted as an ISO 8601 timestamp, UTC, microsecond precision) when Massive received this version of the call's transcripts from Benzinga. A newer version (a growing live transcript, a final transcript, a correction) has a later value; delivering the same version again keeps its original time. Benzinga's own update time is not this value.",
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "segments": {
+                            "description": "The transcript's segments as Benzinga delivers them, in Benzinga's order, or null when Benzinga sends none. Each segment has segment_id (Benzinga's identifier of the segment within the transcript), speaker (empty for live transcripts), start_time and end_time (offsets in milliseconds as strings, exactly as Benzinga sends them, and can be negative; a live transcript uses the same clock as start_offset_ms and end_offset_ms in live-transcripts for the same call, while a non-live transcript is timed from its own recording, so its offsets are not comparable with live ones), confidence (the transcription confidence of the segment, 0 to 1), text, and sentiment (always 0 for live transcripts, which are not scored).",
+                            "items": {
+                              "properties": {
+                                "confidence": {
+                                  "format": "double",
+                                  "type": "number"
+                                },
+                                "end_time": {
+                                  "type": "string"
+                                },
+                                "segment_id": {
+                                  "format": "int64",
+                                  "type": "integer"
+                                },
+                                "sentiment": {
+                                  "format": "double",
+                                  "type": "number"
+                                },
+                                "speaker": {
+                                  "type": "string"
+                                },
+                                "start_time": {
+                                  "type": "string"
+                                },
+                                "text": {
+                                  "type": "string"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "start_time": {
+                            "description": "The timestamp (formatted as an ISO 8601 timestamp) when the conference call starts or started, as Benzinga reports it; a future time for a scheduled call.",
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "status": {
+                            "description": "The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.",
+                            "type": "string"
+                          },
+                          "ticker": {
+                            "description": "The stock ticker symbol for the company associated with the conference call.",
+                            "type": "string"
+                          },
+                          "transcript_text": {
+                            "description": "The full text of the transcript, or null when the call has no transcript yet.",
+                            "type": "string"
+                          },
+                          "transcription_mode": {
+                            "description": "The mode of transcription. Possible values: live (transcribed in real time during the call), non_live (transcribed from the recording after the call ended), or null.",
+                            "type": "string"
+                          },
+                          "webcast_url": {
+                            "description": "The URL to the live webcast or recording of the conference call.",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "benzinga_call_id",
+                          "last_updated"
+                        ],
                         "type": "object"
                       },
                       "type": "array"
