@@ -1182,6 +1182,95 @@ export interface GetBenzingaV1BullsBearsSay200ResponseResultsInner {
      */
     'ticker'?: string;
 }
+export interface GetBenzingaV1Calls200Response {
+    /**
+     * If present, this value can be used to fetch the next page.
+     */
+    'next_url'?: string;
+    /**
+     * A request id assigned by the server.
+     */
+    'request_id': string;
+    /**
+     * The results for this request.
+     */
+    'results': Array<GetBenzingaV1Calls200ResponseResultsInner>;
+    /**
+     * The status of this request\'s response.
+     */
+    'status': GetBenzingaV1Calls200ResponseStatusEnum;
+}
+
+export enum GetBenzingaV1Calls200ResponseStatusEnum {
+    Ok = 'OK'
+}
+
+export interface GetBenzingaV1Calls200ResponseResultsInner {
+    /**
+     * The unique identifier used by Benzinga for the conference call.
+     */
+    'benzinga_call_id': string;
+    /**
+     * The title of the conference call or earnings event.
+     */
+    'call_title'?: string;
+    /**
+     * The name of the company holding the conference call.
+     */
+    'company_name'?: string;
+    /**
+     * The timestamp (formatted as an ISO 8601 timestamp) when Benzinga created the call record.
+     */
+    'created'?: string;
+    /**
+     * Additional descriptive information about the conference call.
+     */
+    'description'?: string;
+    /**
+     * The duration of the conference call in minutes.
+     */
+    'duration'?: number;
+    /**
+     * The timestamp (formatted as an ISO 8601 timestamp) when the conference call ended, or null while it has not ended.
+     */
+    'end_time'?: string;
+    /**
+     * The exchange where the company\'s stock is listed.
+     */
+    'exchange'?: string;
+    /**
+     * The fiscal period the call covers.
+     */
+    'fiscal_period'?: string;
+    /**
+     * The fiscal year the call covers.
+     */
+    'fiscal_year'?: number;
+    /**
+     * A concise headline or summary describing the key themes and outcomes of the conference call.
+     */
+    'headline'?: string;
+    /**
+     * The timestamp (formatted as an ISO 8601 timestamp, UTC, microsecond precision) when Massive received this version of the call from Benzinga. A newer version of the call has a later value; delivering the same version again keeps its original time. Benzinga\'s own update time is not this value.
+     */
+    'last_updated': string;
+    /**
+     * The timestamp (formatted as an ISO 8601 timestamp) when the conference call starts or started, as Benzinga reports it; a future time for a scheduled call.
+     */
+    'start_time'?: string;
+    /**
+     * The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.
+     */
+    'status'?: string;
+    /**
+     * The stock ticker symbol for the company associated with the conference call.
+     */
+    'ticker'?: string;
+    /**
+     * The URL to the live webcast or recording of the conference call.
+     */
+    'webcast_url'?: string;
+}
 export interface GetBenzingaV1ConsensusRatingsTicker200Response {
     /**
      * If present, this value can be used to fetch the next page.
@@ -1546,6 +1635,129 @@ export interface GetBenzingaV1Guidance200ResponseResultsInner {
      */
     'time'?: string;
 }
+export interface GetBenzingaV1LiveTranscripts200Response {
+    /**
+     * If present, this value can be used to fetch the next page.
+     */
+    'next_url'?: string;
+    /**
+     * A request id assigned by the server.
+     */
+    'request_id': string;
+    /**
+     * The results for this request.
+     */
+    'results': Array<GetBenzingaV1LiveTranscripts200ResponseResultsInner>;
+    /**
+     * The status of this request\'s response.
+     */
+    'status': GetBenzingaV1LiveTranscripts200ResponseStatusEnum;
+}
+
+export enum GetBenzingaV1LiveTranscripts200ResponseStatusEnum {
+    Ok = 'OK'
+}
+
+export interface GetBenzingaV1LiveTranscripts200ResponseResultsInner {
+    /**
+     * The unique identifier used by Benzinga for the conference call.
+     */
+    'benzinga_call_id': string;
+    /**
+     * The identifier used by Benzinga for the transcript of this call.
+     */
+    'benzinga_transcript_id': string;
+    /**
+     * The timestamp (formatted as an ISO 8601 timestamp) when the conference call was scheduled to start.
+     */
+    'call_start_time'?: string;
+    /**
+     * The title of the conference call or earnings event.
+     */
+    'call_title'?: string;
+    /**
+     * The name of the company holding the conference call.
+     */
+    'company_name'?: string;
+    /**
+     * The confidence score of the transcription for this sentence, ranging from 0 to 1.
+     */
+    'confidence_score'?: number;
+    /**
+     * The timestamp (formatted as an ISO 8601 timestamp) when Benzinga created this transcript sentence.
+     */
+    'created'?: string;
+    /**
+     * The CUSIP identifier of the company\'s stock.
+     */
+    'cusip'?: string;
+    /**
+     * The offset from the start of the call, in milliseconds, at which this sentence ends.
+     */
+    'end_offset_ms'?: number;
+    /**
+     * The code of the exchange where the company\'s stock is listed.
+     */
+    'exchange'?: string;
+    /**
+     * The fiscal period the call covers.
+     */
+    'fiscal_period'?: string;
+    /**
+     * The fiscal year the call covers.
+     */
+    'fiscal_year'?: number;
+    /**
+     * The International Securities Identification Number (ISIN) of the company\'s stock.
+     */
+    'isin'?: string;
+    /**
+     * The timestamp (formatted as an ISO 8601 timestamp) when this row was last updated. To fetch only new rows, filter with last_updated.gte and sort by last_updated ascending.
+     */
+    'last_updated'?: string;
+    /**
+     * The transcribed text of this sentence.
+     */
+    'sentence'?: string;
+    /**
+     * The position of this sentence within its call.
+     */
+    'sequence': number;
+    /**
+     * The name or role of the person speaking this sentence, subject to availability.
+     */
+    'speaker'?: string;
+    /**
+     * The offset from the start of the call, in milliseconds, at which this sentence begins.
+     */
+    'start_offset_ms'?: number;
+    /**
+     * The type of row. Possible values: in_progress (a transcribed sentence), live_completed (a single row with no sentence that marks the end of the call), started (marks the start of a call).
+     */
+    'status': string;
+    /**
+     * The stock ticker symbol for the company associated with the conference call.
+     */
+    'ticker'?: string;
+    /**
+     * The mode of transcription.
+     */
+    'transcription_mode'?: string;
+    /**
+     * The URL to the live webcast of the conference call.
+     */
+    'webcast_url'?: string;
+    /**
+     * The individual words of the sentence. Each has text, confidence (0 to 1), and start and end offsets in milliseconds from the start of the call.
+     */
+    'words': Array<GetBenzingaV1LiveTranscripts200ResponseResultsInnerWordsInner>;
+}
+export interface GetBenzingaV1LiveTranscripts200ResponseResultsInnerWordsInner {
+    'confidence': number;
+    'end': number;
+    'start': number;
+    'text': string;
+}
 export interface GetBenzingaV1Ratings200Response {
     /**
      * If present, this value can be used to fetch the next page.
@@ -1666,6 +1878,128 @@ export interface GetBenzingaV1Ratings200ResponseResultsInner {
      * The time (formatted as 24-hour HH:MM:SS UTC) when the rating was issued.
      */
     'time'?: string;
+}
+export interface GetBenzingaV1Transcripts200Response {
+    /**
+     * If present, this value can be used to fetch the next page.
+     */
+    'next_url'?: string;
+    /**
+     * A request id assigned by the server.
+     */
+    'request_id': string;
+    /**
+     * The results for this request.
+     */
+    'results': Array<GetBenzingaV1Transcripts200ResponseResultsInner>;
+    /**
+     * The status of this request\'s response.
+     */
+    'status': GetBenzingaV1Transcripts200ResponseStatusEnum;
+}
+
+export enum GetBenzingaV1Transcripts200ResponseStatusEnum {
+    Ok = 'OK'
+}
+
+export interface GetBenzingaV1Transcripts200ResponseResultsInner {
+    /**
+     * The unique identifier used by Benzinga for the conference call.
+     */
+    'benzinga_call_id': string;
+    /**
+     * The identifier used by Benzinga for the transcript of this call.
+     */
+    'benzinga_transcript_id'?: string;
+    /**
+     * The title of the conference call or earnings event.
+     */
+    'call_title'?: string;
+    /**
+     * The name of the company holding the conference call.
+     */
+    'company_name'?: string;
+    /**
+     * The confidence score of the transcription, ranging from 0 to 1.
+     */
+    'confidence_score'?: number;
+    /**
+     * The timestamp (formatted as an ISO 8601 timestamp) when Benzinga created the call record.
+     */
+    'created'?: string;
+    /**
+     * Additional descriptive information about the conference call.
+     */
+    'description'?: string;
+    /**
+     * The duration of the conference call in minutes.
+     */
+    'duration'?: number;
+    /**
+     * The timestamp (formatted as an ISO 8601 timestamp) when the conference call ended, or null while it has not ended.
+     */
+    'end_time'?: string;
+    /**
+     * The exchange where the company\'s stock is listed.
+     */
+    'exchange'?: string;
+    /**
+     * The fiscal period the call covers.
+     */
+    'fiscal_period'?: string;
+    /**
+     * The fiscal year the call covers.
+     */
+    'fiscal_year'?: number;
+    /**
+     * A concise headline or summary describing the key themes and outcomes of the conference call.
+     */
+    'headline'?: string;
+    /**
+     * The language code of the transcript (e.g., en-US for US English).
+     */
+    'language'?: string;
+    /**
+     * The timestamp (formatted as an ISO 8601 timestamp, UTC, microsecond precision) when Massive received this version of the call\'s transcripts from Benzinga. A newer version (a growing live transcript, a final transcript, a correction) has a later value; delivering the same version again keeps its original time. Benzinga\'s own update time is not this value.
+     */
+    'last_updated': string;
+    /**
+     * The transcript\'s segments as Benzinga delivers them, in Benzinga\'s order, or null when Benzinga sends none. Each segment has segment_id (Benzinga\'s identifier of the segment within the transcript), speaker (empty for live transcripts), start_time and end_time (offsets in milliseconds as strings, exactly as Benzinga sends them, and can be negative; a live transcript uses the same clock as start_offset_ms and end_offset_ms in live-transcripts for the same call, while a non-live transcript is timed from its own recording, so its offsets are not comparable with live ones), confidence (the transcription confidence of the segment, 0 to 1), text, and sentiment (always 0 for live transcripts, which are not scored).
+     */
+    'segments'?: Array<GetBenzingaV1Transcripts200ResponseResultsInnerSegmentsInner>;
+    /**
+     * The timestamp (formatted as an ISO 8601 timestamp) when the conference call starts or started, as Benzinga reports it; a future time for a scheduled call.
+     */
+    'start_time'?: string;
+    /**
+     * The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.
+     */
+    'status'?: string;
+    /**
+     * The stock ticker symbol for the company associated with the conference call.
+     */
+    'ticker'?: string;
+    /**
+     * The full text of the transcript, or null when the call has no transcript yet.
+     */
+    'transcript_text'?: string;
+    /**
+     * The mode of transcription. Possible values: live (transcribed in real time during the call), non_live (transcribed from the recording after the call ended), or null.
+     */
+    'transcription_mode'?: string;
+    /**
+     * The URL to the live webcast or recording of the conference call.
+     */
+    'webcast_url'?: string;
+}
+export interface GetBenzingaV1Transcripts200ResponseResultsInnerSegmentsInner {
+    'confidence'?: number;
+    'end_time'?: string;
+    'segment_id'?: number;
+    'sentiment'?: number;
+    'speaker'?: string;
+    'start_time'?: string;
+    'text'?: string;
 }
 export interface GetBenzingaV2News200Response {
     /**
@@ -12956,6 +13290,223 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Earnings and conference calls from Benzinga, one row per call with its current details: title, company, fiscal period, schedule and status, kept current as Benzinga updates them.
+         * @param {string} [ticker] The stock ticker symbol for the company associated with the conference call.
+         * @param {string} [tickerAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {string} [tickerGt] Filter greater than the value.
+         * @param {string} [tickerGte] Filter greater than or equal to the value.
+         * @param {string} [tickerLt] Filter less than the value.
+         * @param {string} [tickerLte] Filter less than or equal to the value.
+         * @param {string} [benzingaCallId] The unique identifier used by Benzinga for the conference call.
+         * @param {string} [benzingaCallIdAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {string} [benzingaCallIdGt] Filter greater than the value.
+         * @param {string} [benzingaCallIdGte] Filter greater than or equal to the value.
+         * @param {string} [benzingaCallIdLt] Filter less than the value.
+         * @param {string} [benzingaCallIdLte] Filter less than or equal to the value.
+         * @param {GetBenzingaV1CallsStatusEnum} [status] The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.
+         * @param {GetBenzingaV1CallsStatusAnyOfEnum} [statusAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {string} [startTime] The timestamp (formatted as an ISO 8601 timestamp) when the conference call starts or started, as Benzinga reports it; a future time for a scheduled call. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [startTimeGt] Filter greater than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [startTimeGte] Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [startTimeLt] Filter less than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [startTimeLte] Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdated] The timestamp (formatted as an ISO 8601 timestamp, UTC, microsecond precision) when Massive received this version of the call from Benzinga. A newer version of the call has a later value; delivering the same version again keeps its original time. Benzinga\&#39;s own update time is not this value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedGt] Filter greater than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedGte] Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedLt] Filter less than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedLte] Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {number} [fiscalYear] The fiscal year the call covers. Value must be an integer.
+         * @param {number} [fiscalYearGt] Filter greater than the value. Value must be an integer.
+         * @param {number} [fiscalYearGte] Filter greater than or equal to the value. Value must be an integer.
+         * @param {number} [fiscalYearLt] Filter less than the value. Value must be an integer.
+         * @param {number} [fiscalYearLte] Filter less than or equal to the value. Value must be an integer.
+         * @param {string} [fiscalPeriod] The fiscal period the call covers.
+         * @param {string} [fiscalPeriodAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {string} [fiscalPeriodGt] Filter greater than the value.
+         * @param {string} [fiscalPeriodGte] Filter greater than or equal to the value.
+         * @param {string} [fiscalPeriodLt] Filter less than the value.
+         * @param {string} [fiscalPeriodLte] Filter less than or equal to the value.
+         * @param {number} [limit] Limit the maximum number of results returned. Defaults to \&#39;100\&#39; if not specified. The maximum allowed limit is \&#39;1000\&#39;.
+         * @param {string} [sort] A comma separated list of sort columns. For each column, append \&#39;.asc\&#39; or \&#39;.desc\&#39; to specify the sort direction. The sort column defaults to \&#39;start_time\&#39; if not specified. The sort order defaults to \&#39;desc\&#39; if not specified.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBenzingaV1Calls: async (ticker?: string, tickerAnyOf?: string, tickerGt?: string, tickerGte?: string, tickerLt?: string, tickerLte?: string, benzingaCallId?: string, benzingaCallIdAnyOf?: string, benzingaCallIdGt?: string, benzingaCallIdGte?: string, benzingaCallIdLt?: string, benzingaCallIdLte?: string, status?: GetBenzingaV1CallsStatusEnum, statusAnyOf?: GetBenzingaV1CallsStatusAnyOfEnum, startTime?: string, startTimeGt?: string, startTimeGte?: string, startTimeLt?: string, startTimeLte?: string, lastUpdated?: string, lastUpdatedGt?: string, lastUpdatedGte?: string, lastUpdatedLt?: string, lastUpdatedLte?: string, fiscalYear?: number, fiscalYearGt?: number, fiscalYearGte?: number, fiscalYearLt?: number, fiscalYearLte?: number, fiscalPeriod?: string, fiscalPeriodAnyOf?: string, fiscalPeriodGt?: string, fiscalPeriodGte?: string, fiscalPeriodLt?: string, fiscalPeriodLte?: string, limit?: number, sort?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/benzinga/v1/calls`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication apiKey required
+            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
+
+            if (ticker !== undefined) {
+                localVarQueryParameter['ticker'] = ticker;
+            }
+
+            if (tickerAnyOf !== undefined) {
+                localVarQueryParameter['ticker.any_of'] = tickerAnyOf;
+            }
+
+            if (tickerGt !== undefined) {
+                localVarQueryParameter['ticker.gt'] = tickerGt;
+            }
+
+            if (tickerGte !== undefined) {
+                localVarQueryParameter['ticker.gte'] = tickerGte;
+            }
+
+            if (tickerLt !== undefined) {
+                localVarQueryParameter['ticker.lt'] = tickerLt;
+            }
+
+            if (tickerLte !== undefined) {
+                localVarQueryParameter['ticker.lte'] = tickerLte;
+            }
+
+            if (benzingaCallId !== undefined) {
+                localVarQueryParameter['benzinga_call_id'] = benzingaCallId;
+            }
+
+            if (benzingaCallIdAnyOf !== undefined) {
+                localVarQueryParameter['benzinga_call_id.any_of'] = benzingaCallIdAnyOf;
+            }
+
+            if (benzingaCallIdGt !== undefined) {
+                localVarQueryParameter['benzinga_call_id.gt'] = benzingaCallIdGt;
+            }
+
+            if (benzingaCallIdGte !== undefined) {
+                localVarQueryParameter['benzinga_call_id.gte'] = benzingaCallIdGte;
+            }
+
+            if (benzingaCallIdLt !== undefined) {
+                localVarQueryParameter['benzinga_call_id.lt'] = benzingaCallIdLt;
+            }
+
+            if (benzingaCallIdLte !== undefined) {
+                localVarQueryParameter['benzinga_call_id.lte'] = benzingaCallIdLte;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (statusAnyOf !== undefined) {
+                localVarQueryParameter['status.any_of'] = statusAnyOf;
+            }
+
+            if (startTime !== undefined) {
+                localVarQueryParameter['start_time'] = startTime;
+            }
+
+            if (startTimeGt !== undefined) {
+                localVarQueryParameter['start_time.gt'] = startTimeGt;
+            }
+
+            if (startTimeGte !== undefined) {
+                localVarQueryParameter['start_time.gte'] = startTimeGte;
+            }
+
+            if (startTimeLt !== undefined) {
+                localVarQueryParameter['start_time.lt'] = startTimeLt;
+            }
+
+            if (startTimeLte !== undefined) {
+                localVarQueryParameter['start_time.lte'] = startTimeLte;
+            }
+
+            if (lastUpdated !== undefined) {
+                localVarQueryParameter['last_updated'] = lastUpdated;
+            }
+
+            if (lastUpdatedGt !== undefined) {
+                localVarQueryParameter['last_updated.gt'] = lastUpdatedGt;
+            }
+
+            if (lastUpdatedGte !== undefined) {
+                localVarQueryParameter['last_updated.gte'] = lastUpdatedGte;
+            }
+
+            if (lastUpdatedLt !== undefined) {
+                localVarQueryParameter['last_updated.lt'] = lastUpdatedLt;
+            }
+
+            if (lastUpdatedLte !== undefined) {
+                localVarQueryParameter['last_updated.lte'] = lastUpdatedLte;
+            }
+
+            if (fiscalYear !== undefined) {
+                localVarQueryParameter['fiscal_year'] = fiscalYear;
+            }
+
+            if (fiscalYearGt !== undefined) {
+                localVarQueryParameter['fiscal_year.gt'] = fiscalYearGt;
+            }
+
+            if (fiscalYearGte !== undefined) {
+                localVarQueryParameter['fiscal_year.gte'] = fiscalYearGte;
+            }
+
+            if (fiscalYearLt !== undefined) {
+                localVarQueryParameter['fiscal_year.lt'] = fiscalYearLt;
+            }
+
+            if (fiscalYearLte !== undefined) {
+                localVarQueryParameter['fiscal_year.lte'] = fiscalYearLte;
+            }
+
+            if (fiscalPeriod !== undefined) {
+                localVarQueryParameter['fiscal_period'] = fiscalPeriod;
+            }
+
+            if (fiscalPeriodAnyOf !== undefined) {
+                localVarQueryParameter['fiscal_period.any_of'] = fiscalPeriodAnyOf;
+            }
+
+            if (fiscalPeriodGt !== undefined) {
+                localVarQueryParameter['fiscal_period.gt'] = fiscalPeriodGt;
+            }
+
+            if (fiscalPeriodGte !== undefined) {
+                localVarQueryParameter['fiscal_period.gte'] = fiscalPeriodGte;
+            }
+
+            if (fiscalPeriodLt !== undefined) {
+                localVarQueryParameter['fiscal_period.lt'] = fiscalPeriodLt;
+            }
+
+            if (fiscalPeriodLte !== undefined) {
+                localVarQueryParameter['fiscal_period.lte'] = fiscalPeriodLte;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (sort !== undefined) {
+                localVarQueryParameter['sort'] = sort;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * A comprehensive financial consensus ratings table that aggregates analyst recommendations and price targets for individual stock tickers, capturing detailed rating breakdowns and statistical insights.
          * @param {string} ticker The requested ticker.
          * @param {string} [date] The date range to aggregate analyst ratings over. For example, date.gte&#x3D;2024-10-01 and date.lt&#x3D;2025-01-01 for ratings published in Q4 2024. By default, all ratings are aggregated regardless of date.
@@ -13663,6 +14214,133 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Real-time, sentence-by-sentence transcripts of earnings calls and other corporate conference calls from Benzinga, delivered while the call is in progress and kept for 48 hours.
+         * @param {string} [ticker] The stock ticker symbol for the company associated with the conference call.
+         * @param {string} [tickerAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {string} [tickerGt] Filter greater than the value.
+         * @param {string} [tickerGte] Filter greater than or equal to the value.
+         * @param {string} [tickerLt] Filter less than the value.
+         * @param {string} [tickerLte] Filter less than or equal to the value.
+         * @param {string} [status] The type of row. Possible values: in_progress (a transcribed sentence), live_completed (a single row with no sentence that marks the end of the call), started (marks the start of a call).
+         * @param {string} [statusAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {string} [statusGt] Filter greater than the value.
+         * @param {string} [statusGte] Filter greater than or equal to the value.
+         * @param {string} [statusLt] Filter less than the value.
+         * @param {string} [statusLte] Filter less than or equal to the value.
+         * @param {string} [lastUpdated] The timestamp (formatted as an ISO 8601 timestamp) when this row was last updated. To fetch only new rows, filter with last_updated.gte and sort by last_updated ascending. Value must be an integer timestamp in milliseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedGt] Filter greater than the value. Value must be an integer timestamp in milliseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedGte] Filter greater than or equal to the value. Value must be an integer timestamp in milliseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedLt] Filter less than the value. Value must be an integer timestamp in milliseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedLte] Filter less than or equal to the value. Value must be an integer timestamp in milliseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {number} [limit] Limit the maximum number of results returned. Defaults to \&#39;100\&#39; if not specified. The maximum allowed limit is \&#39;1000\&#39;.
+         * @param {string} [sort] A comma separated list of sort columns. For each column, append \&#39;.asc\&#39; or \&#39;.desc\&#39; to specify the sort direction. The sort column defaults to \&#39;last_updated\&#39; if not specified. The sort order defaults to \&#39;desc\&#39; if not specified.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBenzingaV1LiveTranscripts: async (ticker?: string, tickerAnyOf?: string, tickerGt?: string, tickerGte?: string, tickerLt?: string, tickerLte?: string, status?: string, statusAnyOf?: string, statusGt?: string, statusGte?: string, statusLt?: string, statusLte?: string, lastUpdated?: string, lastUpdatedGt?: string, lastUpdatedGte?: string, lastUpdatedLt?: string, lastUpdatedLte?: string, limit?: number, sort?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/benzinga/v1/live-transcripts`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication apiKey required
+            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
+
+            if (ticker !== undefined) {
+                localVarQueryParameter['ticker'] = ticker;
+            }
+
+            if (tickerAnyOf !== undefined) {
+                localVarQueryParameter['ticker.any_of'] = tickerAnyOf;
+            }
+
+            if (tickerGt !== undefined) {
+                localVarQueryParameter['ticker.gt'] = tickerGt;
+            }
+
+            if (tickerGte !== undefined) {
+                localVarQueryParameter['ticker.gte'] = tickerGte;
+            }
+
+            if (tickerLt !== undefined) {
+                localVarQueryParameter['ticker.lt'] = tickerLt;
+            }
+
+            if (tickerLte !== undefined) {
+                localVarQueryParameter['ticker.lte'] = tickerLte;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (statusAnyOf !== undefined) {
+                localVarQueryParameter['status.any_of'] = statusAnyOf;
+            }
+
+            if (statusGt !== undefined) {
+                localVarQueryParameter['status.gt'] = statusGt;
+            }
+
+            if (statusGte !== undefined) {
+                localVarQueryParameter['status.gte'] = statusGte;
+            }
+
+            if (statusLt !== undefined) {
+                localVarQueryParameter['status.lt'] = statusLt;
+            }
+
+            if (statusLte !== undefined) {
+                localVarQueryParameter['status.lte'] = statusLte;
+            }
+
+            if (lastUpdated !== undefined) {
+                localVarQueryParameter['last_updated'] = lastUpdated;
+            }
+
+            if (lastUpdatedGt !== undefined) {
+                localVarQueryParameter['last_updated.gt'] = lastUpdatedGt;
+            }
+
+            if (lastUpdatedGte !== undefined) {
+                localVarQueryParameter['last_updated.gte'] = lastUpdatedGte;
+            }
+
+            if (lastUpdatedLt !== undefined) {
+                localVarQueryParameter['last_updated.lt'] = lastUpdatedLt;
+            }
+
+            if (lastUpdatedLte !== undefined) {
+                localVarQueryParameter['last_updated.lte'] = lastUpdatedLte;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (sort !== undefined) {
+                localVarQueryParameter['sort'] = sort;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * This table contains analyst ratings and price target data from investment firms, tracking rating changes (upgrades, downgrades, initiates coverage, etc.) and price target adjustments for publicly traded companies. Each record includes the analyst details, company information, current and previous ratings/targets, and metadata like timestamps and Benzinga identifiers.
          * @param {string} [date] The calendar date (formatted as YYYY-MM-DD) when the rating was issued.
          * @param {string} [dateAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
@@ -13943,6 +14621,253 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
 
             if (benzingaFirmIdLte !== undefined) {
                 localVarQueryParameter['benzinga_firm_id.lte'] = benzingaFirmIdLte;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (sort !== undefined) {
+                localVarQueryParameter['sort'] = sort;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Earnings and conference call transcripts from Benzinga, one row per transcript of each call\'s current version (live and final transcripts when both exist), with call details and confidence scores, kept current as Benzinga updates them.
+         * @param {string} [ticker] The stock ticker symbol for the company associated with the conference call.
+         * @param {string} [tickerAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {string} [tickerGt] Filter greater than the value.
+         * @param {string} [tickerGte] Filter greater than or equal to the value.
+         * @param {string} [tickerLt] Filter less than the value.
+         * @param {string} [tickerLte] Filter less than or equal to the value.
+         * @param {string} [benzingaCallId] The unique identifier used by Benzinga for the conference call.
+         * @param {string} [benzingaCallIdAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {string} [benzingaCallIdGt] Filter greater than the value.
+         * @param {string} [benzingaCallIdGte] Filter greater than or equal to the value.
+         * @param {string} [benzingaCallIdLt] Filter less than the value.
+         * @param {string} [benzingaCallIdLte] Filter less than or equal to the value.
+         * @param {string} [transcriptionMode] The mode of transcription. Possible values: live (transcribed in real time during the call), non_live (transcribed from the recording after the call ended), or null.
+         * @param {string} [transcriptionModeAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {string} [transcriptionModeGt] Filter greater than the value.
+         * @param {string} [transcriptionModeGte] Filter greater than or equal to the value.
+         * @param {string} [transcriptionModeLt] Filter less than the value.
+         * @param {string} [transcriptionModeLte] Filter less than or equal to the value.
+         * @param {GetBenzingaV1TranscriptsStatusEnum} [status] The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.
+         * @param {GetBenzingaV1TranscriptsStatusAnyOfEnum} [statusAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {string} [startTime] The timestamp (formatted as an ISO 8601 timestamp) when the conference call starts or started, as Benzinga reports it; a future time for a scheduled call. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [startTimeGt] Filter greater than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [startTimeGte] Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [startTimeLt] Filter less than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [startTimeLte] Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdated] The timestamp (formatted as an ISO 8601 timestamp, UTC, microsecond precision) when Massive received this version of the call\&#39;s transcripts from Benzinga. A newer version (a growing live transcript, a final transcript, a correction) has a later value; delivering the same version again keeps its original time. Benzinga\&#39;s own update time is not this value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedGt] Filter greater than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedGte] Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedLt] Filter less than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedLte] Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {number} [fiscalYear] The fiscal year the call covers. Value must be an integer.
+         * @param {number} [fiscalYearGt] Filter greater than the value. Value must be an integer.
+         * @param {number} [fiscalYearGte] Filter greater than or equal to the value. Value must be an integer.
+         * @param {number} [fiscalYearLt] Filter less than the value. Value must be an integer.
+         * @param {number} [fiscalYearLte] Filter less than or equal to the value. Value must be an integer.
+         * @param {string} [fiscalPeriod] The fiscal period the call covers.
+         * @param {string} [fiscalPeriodAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {string} [fiscalPeriodGt] Filter greater than the value.
+         * @param {string} [fiscalPeriodGte] Filter greater than or equal to the value.
+         * @param {string} [fiscalPeriodLt] Filter less than the value.
+         * @param {string} [fiscalPeriodLte] Filter less than or equal to the value.
+         * @param {number} [limit] Limit the maximum number of results returned. Defaults to \&#39;10\&#39; if not specified. The maximum allowed limit is \&#39;100\&#39;.
+         * @param {string} [sort] A comma separated list of sort columns. For each column, append \&#39;.asc\&#39; or \&#39;.desc\&#39; to specify the sort direction. The sort column defaults to \&#39;start_time\&#39; if not specified. The sort order defaults to \&#39;desc\&#39; if not specified.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBenzingaV1Transcripts: async (ticker?: string, tickerAnyOf?: string, tickerGt?: string, tickerGte?: string, tickerLt?: string, tickerLte?: string, benzingaCallId?: string, benzingaCallIdAnyOf?: string, benzingaCallIdGt?: string, benzingaCallIdGte?: string, benzingaCallIdLt?: string, benzingaCallIdLte?: string, transcriptionMode?: string, transcriptionModeAnyOf?: string, transcriptionModeGt?: string, transcriptionModeGte?: string, transcriptionModeLt?: string, transcriptionModeLte?: string, status?: GetBenzingaV1TranscriptsStatusEnum, statusAnyOf?: GetBenzingaV1TranscriptsStatusAnyOfEnum, startTime?: string, startTimeGt?: string, startTimeGte?: string, startTimeLt?: string, startTimeLte?: string, lastUpdated?: string, lastUpdatedGt?: string, lastUpdatedGte?: string, lastUpdatedLt?: string, lastUpdatedLte?: string, fiscalYear?: number, fiscalYearGt?: number, fiscalYearGte?: number, fiscalYearLt?: number, fiscalYearLte?: number, fiscalPeriod?: string, fiscalPeriodAnyOf?: string, fiscalPeriodGt?: string, fiscalPeriodGte?: string, fiscalPeriodLt?: string, fiscalPeriodLte?: string, limit?: number, sort?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/benzinga/v1/transcripts`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication apiKey required
+            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
+
+            if (ticker !== undefined) {
+                localVarQueryParameter['ticker'] = ticker;
+            }
+
+            if (tickerAnyOf !== undefined) {
+                localVarQueryParameter['ticker.any_of'] = tickerAnyOf;
+            }
+
+            if (tickerGt !== undefined) {
+                localVarQueryParameter['ticker.gt'] = tickerGt;
+            }
+
+            if (tickerGte !== undefined) {
+                localVarQueryParameter['ticker.gte'] = tickerGte;
+            }
+
+            if (tickerLt !== undefined) {
+                localVarQueryParameter['ticker.lt'] = tickerLt;
+            }
+
+            if (tickerLte !== undefined) {
+                localVarQueryParameter['ticker.lte'] = tickerLte;
+            }
+
+            if (benzingaCallId !== undefined) {
+                localVarQueryParameter['benzinga_call_id'] = benzingaCallId;
+            }
+
+            if (benzingaCallIdAnyOf !== undefined) {
+                localVarQueryParameter['benzinga_call_id.any_of'] = benzingaCallIdAnyOf;
+            }
+
+            if (benzingaCallIdGt !== undefined) {
+                localVarQueryParameter['benzinga_call_id.gt'] = benzingaCallIdGt;
+            }
+
+            if (benzingaCallIdGte !== undefined) {
+                localVarQueryParameter['benzinga_call_id.gte'] = benzingaCallIdGte;
+            }
+
+            if (benzingaCallIdLt !== undefined) {
+                localVarQueryParameter['benzinga_call_id.lt'] = benzingaCallIdLt;
+            }
+
+            if (benzingaCallIdLte !== undefined) {
+                localVarQueryParameter['benzinga_call_id.lte'] = benzingaCallIdLte;
+            }
+
+            if (transcriptionMode !== undefined) {
+                localVarQueryParameter['transcription_mode'] = transcriptionMode;
+            }
+
+            if (transcriptionModeAnyOf !== undefined) {
+                localVarQueryParameter['transcription_mode.any_of'] = transcriptionModeAnyOf;
+            }
+
+            if (transcriptionModeGt !== undefined) {
+                localVarQueryParameter['transcription_mode.gt'] = transcriptionModeGt;
+            }
+
+            if (transcriptionModeGte !== undefined) {
+                localVarQueryParameter['transcription_mode.gte'] = transcriptionModeGte;
+            }
+
+            if (transcriptionModeLt !== undefined) {
+                localVarQueryParameter['transcription_mode.lt'] = transcriptionModeLt;
+            }
+
+            if (transcriptionModeLte !== undefined) {
+                localVarQueryParameter['transcription_mode.lte'] = transcriptionModeLte;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (statusAnyOf !== undefined) {
+                localVarQueryParameter['status.any_of'] = statusAnyOf;
+            }
+
+            if (startTime !== undefined) {
+                localVarQueryParameter['start_time'] = startTime;
+            }
+
+            if (startTimeGt !== undefined) {
+                localVarQueryParameter['start_time.gt'] = startTimeGt;
+            }
+
+            if (startTimeGte !== undefined) {
+                localVarQueryParameter['start_time.gte'] = startTimeGte;
+            }
+
+            if (startTimeLt !== undefined) {
+                localVarQueryParameter['start_time.lt'] = startTimeLt;
+            }
+
+            if (startTimeLte !== undefined) {
+                localVarQueryParameter['start_time.lte'] = startTimeLte;
+            }
+
+            if (lastUpdated !== undefined) {
+                localVarQueryParameter['last_updated'] = lastUpdated;
+            }
+
+            if (lastUpdatedGt !== undefined) {
+                localVarQueryParameter['last_updated.gt'] = lastUpdatedGt;
+            }
+
+            if (lastUpdatedGte !== undefined) {
+                localVarQueryParameter['last_updated.gte'] = lastUpdatedGte;
+            }
+
+            if (lastUpdatedLt !== undefined) {
+                localVarQueryParameter['last_updated.lt'] = lastUpdatedLt;
+            }
+
+            if (lastUpdatedLte !== undefined) {
+                localVarQueryParameter['last_updated.lte'] = lastUpdatedLte;
+            }
+
+            if (fiscalYear !== undefined) {
+                localVarQueryParameter['fiscal_year'] = fiscalYear;
+            }
+
+            if (fiscalYearGt !== undefined) {
+                localVarQueryParameter['fiscal_year.gt'] = fiscalYearGt;
+            }
+
+            if (fiscalYearGte !== undefined) {
+                localVarQueryParameter['fiscal_year.gte'] = fiscalYearGte;
+            }
+
+            if (fiscalYearLt !== undefined) {
+                localVarQueryParameter['fiscal_year.lt'] = fiscalYearLt;
+            }
+
+            if (fiscalYearLte !== undefined) {
+                localVarQueryParameter['fiscal_year.lte'] = fiscalYearLte;
+            }
+
+            if (fiscalPeriod !== undefined) {
+                localVarQueryParameter['fiscal_period'] = fiscalPeriod;
+            }
+
+            if (fiscalPeriodAnyOf !== undefined) {
+                localVarQueryParameter['fiscal_period.any_of'] = fiscalPeriodAnyOf;
+            }
+
+            if (fiscalPeriodGt !== undefined) {
+                localVarQueryParameter['fiscal_period.gt'] = fiscalPeriodGt;
+            }
+
+            if (fiscalPeriodGte !== undefined) {
+                localVarQueryParameter['fiscal_period.gte'] = fiscalPeriodGte;
+            }
+
+            if (fiscalPeriodLt !== undefined) {
+                localVarQueryParameter['fiscal_period.lt'] = fiscalPeriodLt;
+            }
+
+            if (fiscalPeriodLte !== undefined) {
+                localVarQueryParameter['fiscal_period.lte'] = fiscalPeriodLte;
             }
 
             if (limit !== undefined) {
@@ -27719,6 +28644,54 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Earnings and conference calls from Benzinga, one row per call with its current details: title, company, fiscal period, schedule and status, kept current as Benzinga updates them.
+         * @param {string} [ticker] The stock ticker symbol for the company associated with the conference call.
+         * @param {string} [tickerAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {string} [tickerGt] Filter greater than the value.
+         * @param {string} [tickerGte] Filter greater than or equal to the value.
+         * @param {string} [tickerLt] Filter less than the value.
+         * @param {string} [tickerLte] Filter less than or equal to the value.
+         * @param {string} [benzingaCallId] The unique identifier used by Benzinga for the conference call.
+         * @param {string} [benzingaCallIdAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {string} [benzingaCallIdGt] Filter greater than the value.
+         * @param {string} [benzingaCallIdGte] Filter greater than or equal to the value.
+         * @param {string} [benzingaCallIdLt] Filter less than the value.
+         * @param {string} [benzingaCallIdLte] Filter less than or equal to the value.
+         * @param {GetBenzingaV1CallsStatusEnum} [status] The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.
+         * @param {GetBenzingaV1CallsStatusAnyOfEnum} [statusAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {string} [startTime] The timestamp (formatted as an ISO 8601 timestamp) when the conference call starts or started, as Benzinga reports it; a future time for a scheduled call. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [startTimeGt] Filter greater than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [startTimeGte] Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [startTimeLt] Filter less than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [startTimeLte] Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdated] The timestamp (formatted as an ISO 8601 timestamp, UTC, microsecond precision) when Massive received this version of the call from Benzinga. A newer version of the call has a later value; delivering the same version again keeps its original time. Benzinga\&#39;s own update time is not this value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedGt] Filter greater than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedGte] Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedLt] Filter less than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedLte] Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {number} [fiscalYear] The fiscal year the call covers. Value must be an integer.
+         * @param {number} [fiscalYearGt] Filter greater than the value. Value must be an integer.
+         * @param {number} [fiscalYearGte] Filter greater than or equal to the value. Value must be an integer.
+         * @param {number} [fiscalYearLt] Filter less than the value. Value must be an integer.
+         * @param {number} [fiscalYearLte] Filter less than or equal to the value. Value must be an integer.
+         * @param {string} [fiscalPeriod] The fiscal period the call covers.
+         * @param {string} [fiscalPeriodAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {string} [fiscalPeriodGt] Filter greater than the value.
+         * @param {string} [fiscalPeriodGte] Filter greater than or equal to the value.
+         * @param {string} [fiscalPeriodLt] Filter less than the value.
+         * @param {string} [fiscalPeriodLte] Filter less than or equal to the value.
+         * @param {number} [limit] Limit the maximum number of results returned. Defaults to \&#39;100\&#39; if not specified. The maximum allowed limit is \&#39;1000\&#39;.
+         * @param {string} [sort] A comma separated list of sort columns. For each column, append \&#39;.asc\&#39; or \&#39;.desc\&#39; to specify the sort direction. The sort column defaults to \&#39;start_time\&#39; if not specified. The sort order defaults to \&#39;desc\&#39; if not specified.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getBenzingaV1Calls(ticker?: string, tickerAnyOf?: string, tickerGt?: string, tickerGte?: string, tickerLt?: string, tickerLte?: string, benzingaCallId?: string, benzingaCallIdAnyOf?: string, benzingaCallIdGt?: string, benzingaCallIdGte?: string, benzingaCallIdLt?: string, benzingaCallIdLte?: string, status?: GetBenzingaV1CallsStatusEnum, statusAnyOf?: GetBenzingaV1CallsStatusAnyOfEnum, startTime?: string, startTimeGt?: string, startTimeGte?: string, startTimeLt?: string, startTimeLte?: string, lastUpdated?: string, lastUpdatedGt?: string, lastUpdatedGte?: string, lastUpdatedLt?: string, lastUpdatedLte?: string, fiscalYear?: number, fiscalYearGt?: number, fiscalYearGte?: number, fiscalYearLt?: number, fiscalYearLte?: number, fiscalPeriod?: string, fiscalPeriodAnyOf?: string, fiscalPeriodGt?: string, fiscalPeriodGte?: string, fiscalPeriodLt?: string, fiscalPeriodLte?: string, limit?: number, sort?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<GetBenzingaV1Calls200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getBenzingaV1Calls(ticker, tickerAnyOf, tickerGt, tickerGte, tickerLt, tickerLte, benzingaCallId, benzingaCallIdAnyOf, benzingaCallIdGt, benzingaCallIdGte, benzingaCallIdLt, benzingaCallIdLte, status, statusAnyOf, startTime, startTimeGt, startTimeGte, startTimeLt, startTimeLte, lastUpdated, lastUpdatedGt, lastUpdatedGte, lastUpdatedLt, lastUpdatedLte, fiscalYear, fiscalYearGt, fiscalYearGte, fiscalYearLt, fiscalYearLte, fiscalPeriod, fiscalPeriodAnyOf, fiscalPeriodGt, fiscalPeriodGte, fiscalPeriodLt, fiscalPeriodLte, limit, sort, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DefaultApi.getBenzingaV1Calls']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * A comprehensive financial consensus ratings table that aggregates analyst recommendations and price targets for individual stock tickers, capturing detailed rating breakdowns and statistical insights.
          * @param {string} ticker The requested ticker.
          * @param {string} [date] The date range to aggregate analyst ratings over. For example, date.gte&#x3D;2024-10-01 and date.lt&#x3D;2025-01-01 for ratings published in Q4 2024. By default, all ratings are aggregated regardless of date.
@@ -27879,6 +28852,36 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Real-time, sentence-by-sentence transcripts of earnings calls and other corporate conference calls from Benzinga, delivered while the call is in progress and kept for 48 hours.
+         * @param {string} [ticker] The stock ticker symbol for the company associated with the conference call.
+         * @param {string} [tickerAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {string} [tickerGt] Filter greater than the value.
+         * @param {string} [tickerGte] Filter greater than or equal to the value.
+         * @param {string} [tickerLt] Filter less than the value.
+         * @param {string} [tickerLte] Filter less than or equal to the value.
+         * @param {string} [status] The type of row. Possible values: in_progress (a transcribed sentence), live_completed (a single row with no sentence that marks the end of the call), started (marks the start of a call).
+         * @param {string} [statusAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {string} [statusGt] Filter greater than the value.
+         * @param {string} [statusGte] Filter greater than or equal to the value.
+         * @param {string} [statusLt] Filter less than the value.
+         * @param {string} [statusLte] Filter less than or equal to the value.
+         * @param {string} [lastUpdated] The timestamp (formatted as an ISO 8601 timestamp) when this row was last updated. To fetch only new rows, filter with last_updated.gte and sort by last_updated ascending. Value must be an integer timestamp in milliseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedGt] Filter greater than the value. Value must be an integer timestamp in milliseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedGte] Filter greater than or equal to the value. Value must be an integer timestamp in milliseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedLt] Filter less than the value. Value must be an integer timestamp in milliseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedLte] Filter less than or equal to the value. Value must be an integer timestamp in milliseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {number} [limit] Limit the maximum number of results returned. Defaults to \&#39;100\&#39; if not specified. The maximum allowed limit is \&#39;1000\&#39;.
+         * @param {string} [sort] A comma separated list of sort columns. For each column, append \&#39;.asc\&#39; or \&#39;.desc\&#39; to specify the sort direction. The sort column defaults to \&#39;last_updated\&#39; if not specified. The sort order defaults to \&#39;desc\&#39; if not specified.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getBenzingaV1LiveTranscripts(ticker?: string, tickerAnyOf?: string, tickerGt?: string, tickerGte?: string, tickerLt?: string, tickerLte?: string, status?: string, statusAnyOf?: string, statusGt?: string, statusGte?: string, statusLt?: string, statusLte?: string, lastUpdated?: string, lastUpdatedGt?: string, lastUpdatedGte?: string, lastUpdatedLt?: string, lastUpdatedLte?: string, limit?: number, sort?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<GetBenzingaV1LiveTranscripts200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getBenzingaV1LiveTranscripts(ticker, tickerAnyOf, tickerGt, tickerGte, tickerLt, tickerLte, status, statusAnyOf, statusGt, statusGte, statusLt, statusLte, lastUpdated, lastUpdatedGt, lastUpdatedGte, lastUpdatedLt, lastUpdatedLte, limit, sort, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DefaultApi.getBenzingaV1LiveTranscripts']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * This table contains analyst ratings and price target data from investment firms, tracking rating changes (upgrades, downgrades, initiates coverage, etc.) and price target adjustments for publicly traded companies. Each record includes the analyst details, company information, current and previous ratings/targets, and metadata like timestamps and Benzinga identifiers.
          * @param {string} [date] The calendar date (formatted as YYYY-MM-DD) when the rating was issued.
          * @param {string} [dateAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
@@ -27941,6 +28944,60 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getBenzingaV1Ratings(date, dateAnyOf, dateGt, dateGte, dateLt, dateLte, ticker, tickerAnyOf, tickerGt, tickerGte, tickerLt, tickerLte, importance, importanceGt, importanceGte, importanceLt, importanceLte, lastUpdated, lastUpdatedGt, lastUpdatedGte, lastUpdatedLt, lastUpdatedLte, ratingAction, ratingActionAnyOf, ratingActionGt, ratingActionGte, ratingActionLt, ratingActionLte, priceTargetAction, priceTargetActionAnyOf, priceTargetActionGt, priceTargetActionGte, priceTargetActionLt, priceTargetActionLte, benzingaId, benzingaIdAnyOf, benzingaIdGt, benzingaIdGte, benzingaIdLt, benzingaIdLte, benzingaAnalystId, benzingaAnalystIdAnyOf, benzingaAnalystIdGt, benzingaAnalystIdGte, benzingaAnalystIdLt, benzingaAnalystIdLte, benzingaFirmId, benzingaFirmIdAnyOf, benzingaFirmIdGt, benzingaFirmIdGte, benzingaFirmIdLt, benzingaFirmIdLte, limit, sort, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.getBenzingaV1Ratings']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Earnings and conference call transcripts from Benzinga, one row per transcript of each call\'s current version (live and final transcripts when both exist), with call details and confidence scores, kept current as Benzinga updates them.
+         * @param {string} [ticker] The stock ticker symbol for the company associated with the conference call.
+         * @param {string} [tickerAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {string} [tickerGt] Filter greater than the value.
+         * @param {string} [tickerGte] Filter greater than or equal to the value.
+         * @param {string} [tickerLt] Filter less than the value.
+         * @param {string} [tickerLte] Filter less than or equal to the value.
+         * @param {string} [benzingaCallId] The unique identifier used by Benzinga for the conference call.
+         * @param {string} [benzingaCallIdAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {string} [benzingaCallIdGt] Filter greater than the value.
+         * @param {string} [benzingaCallIdGte] Filter greater than or equal to the value.
+         * @param {string} [benzingaCallIdLt] Filter less than the value.
+         * @param {string} [benzingaCallIdLte] Filter less than or equal to the value.
+         * @param {string} [transcriptionMode] The mode of transcription. Possible values: live (transcribed in real time during the call), non_live (transcribed from the recording after the call ended), or null.
+         * @param {string} [transcriptionModeAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {string} [transcriptionModeGt] Filter greater than the value.
+         * @param {string} [transcriptionModeGte] Filter greater than or equal to the value.
+         * @param {string} [transcriptionModeLt] Filter less than the value.
+         * @param {string} [transcriptionModeLte] Filter less than or equal to the value.
+         * @param {GetBenzingaV1TranscriptsStatusEnum} [status] The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.
+         * @param {GetBenzingaV1TranscriptsStatusAnyOfEnum} [statusAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {string} [startTime] The timestamp (formatted as an ISO 8601 timestamp) when the conference call starts or started, as Benzinga reports it; a future time for a scheduled call. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [startTimeGt] Filter greater than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [startTimeGte] Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [startTimeLt] Filter less than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [startTimeLte] Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdated] The timestamp (formatted as an ISO 8601 timestamp, UTC, microsecond precision) when Massive received this version of the call\&#39;s transcripts from Benzinga. A newer version (a growing live transcript, a final transcript, a correction) has a later value; delivering the same version again keeps its original time. Benzinga\&#39;s own update time is not this value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedGt] Filter greater than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedGte] Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedLt] Filter less than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {string} [lastUpdatedLte] Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+         * @param {number} [fiscalYear] The fiscal year the call covers. Value must be an integer.
+         * @param {number} [fiscalYearGt] Filter greater than the value. Value must be an integer.
+         * @param {number} [fiscalYearGte] Filter greater than or equal to the value. Value must be an integer.
+         * @param {number} [fiscalYearLt] Filter less than the value. Value must be an integer.
+         * @param {number} [fiscalYearLte] Filter less than or equal to the value. Value must be an integer.
+         * @param {string} [fiscalPeriod] The fiscal period the call covers.
+         * @param {string} [fiscalPeriodAnyOf] Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+         * @param {string} [fiscalPeriodGt] Filter greater than the value.
+         * @param {string} [fiscalPeriodGte] Filter greater than or equal to the value.
+         * @param {string} [fiscalPeriodLt] Filter less than the value.
+         * @param {string} [fiscalPeriodLte] Filter less than or equal to the value.
+         * @param {number} [limit] Limit the maximum number of results returned. Defaults to \&#39;10\&#39; if not specified. The maximum allowed limit is \&#39;100\&#39;.
+         * @param {string} [sort] A comma separated list of sort columns. For each column, append \&#39;.asc\&#39; or \&#39;.desc\&#39; to specify the sort direction. The sort column defaults to \&#39;start_time\&#39; if not specified. The sort order defaults to \&#39;desc\&#39; if not specified.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getBenzingaV1Transcripts(ticker?: string, tickerAnyOf?: string, tickerGt?: string, tickerGte?: string, tickerLt?: string, tickerLte?: string, benzingaCallId?: string, benzingaCallIdAnyOf?: string, benzingaCallIdGt?: string, benzingaCallIdGte?: string, benzingaCallIdLt?: string, benzingaCallIdLte?: string, transcriptionMode?: string, transcriptionModeAnyOf?: string, transcriptionModeGt?: string, transcriptionModeGte?: string, transcriptionModeLt?: string, transcriptionModeLte?: string, status?: GetBenzingaV1TranscriptsStatusEnum, statusAnyOf?: GetBenzingaV1TranscriptsStatusAnyOfEnum, startTime?: string, startTimeGt?: string, startTimeGte?: string, startTimeLt?: string, startTimeLte?: string, lastUpdated?: string, lastUpdatedGt?: string, lastUpdatedGte?: string, lastUpdatedLt?: string, lastUpdatedLte?: string, fiscalYear?: number, fiscalYearGt?: number, fiscalYearGte?: number, fiscalYearLt?: number, fiscalYearLte?: number, fiscalPeriod?: string, fiscalPeriodAnyOf?: string, fiscalPeriodGt?: string, fiscalPeriodGte?: string, fiscalPeriodLt?: string, fiscalPeriodLte?: string, limit?: number, sort?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<GetBenzingaV1Transcripts200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getBenzingaV1Transcripts(ticker, tickerAnyOf, tickerGt, tickerGte, tickerLt, tickerLte, benzingaCallId, benzingaCallIdAnyOf, benzingaCallIdGt, benzingaCallIdGte, benzingaCallIdLt, benzingaCallIdLte, transcriptionMode, transcriptionModeAnyOf, transcriptionModeGt, transcriptionModeGte, transcriptionModeLt, transcriptionModeLte, status, statusAnyOf, startTime, startTimeGt, startTimeGte, startTimeLt, startTimeLte, lastUpdated, lastUpdatedGt, lastUpdatedGte, lastUpdatedLt, lastUpdatedLte, fiscalYear, fiscalYearGt, fiscalYearGte, fiscalYearLt, fiscalYearLte, fiscalPeriod, fiscalPeriodAnyOf, fiscalPeriodGt, fiscalPeriodGte, fiscalPeriodLt, fiscalPeriodLte, limit, sort, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DefaultApi.getBenzingaV1Transcripts']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -31454,6 +32511,15 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getBenzingaV1BullsBearsSay(requestParameters.ticker, requestParameters.tickerAnyOf, requestParameters.tickerGt, requestParameters.tickerGte, requestParameters.tickerLt, requestParameters.tickerLte, requestParameters.benzingaId, requestParameters.benzingaIdAnyOf, requestParameters.benzingaIdGt, requestParameters.benzingaIdGte, requestParameters.benzingaIdLt, requestParameters.benzingaIdLte, requestParameters.lastUpdated, requestParameters.lastUpdatedGt, requestParameters.lastUpdatedGte, requestParameters.lastUpdatedLt, requestParameters.lastUpdatedLte, requestParameters.limit, requestParameters.sort, options).then((request) => request(axios, basePath));
         },
         /**
+         * Earnings and conference calls from Benzinga, one row per call with its current details: title, company, fiscal period, schedule and status, kept current as Benzinga updates them.
+         * @param {DefaultApiGetBenzingaV1CallsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBenzingaV1Calls(requestParameters: DefaultApiGetBenzingaV1CallsRequest = {}, options?: RawAxiosRequestConfig): Promise<GetBenzingaV1Calls200Response> {
+            return localVarFp.getBenzingaV1Calls(requestParameters.ticker, requestParameters.tickerAnyOf, requestParameters.tickerGt, requestParameters.tickerGte, requestParameters.tickerLt, requestParameters.tickerLte, requestParameters.benzingaCallId, requestParameters.benzingaCallIdAnyOf, requestParameters.benzingaCallIdGt, requestParameters.benzingaCallIdGte, requestParameters.benzingaCallIdLt, requestParameters.benzingaCallIdLte, requestParameters.status, requestParameters.statusAnyOf, requestParameters.startTime, requestParameters.startTimeGt, requestParameters.startTimeGte, requestParameters.startTimeLt, requestParameters.startTimeLte, requestParameters.lastUpdated, requestParameters.lastUpdatedGt, requestParameters.lastUpdatedGte, requestParameters.lastUpdatedLt, requestParameters.lastUpdatedLte, requestParameters.fiscalYear, requestParameters.fiscalYearGt, requestParameters.fiscalYearGte, requestParameters.fiscalYearLt, requestParameters.fiscalYearLte, requestParameters.fiscalPeriod, requestParameters.fiscalPeriodAnyOf, requestParameters.fiscalPeriodGt, requestParameters.fiscalPeriodGte, requestParameters.fiscalPeriodLt, requestParameters.fiscalPeriodLte, requestParameters.limit, requestParameters.sort, options).then((request) => request(axios, basePath));
+        },
+        /**
          * A comprehensive financial consensus ratings table that aggregates analyst recommendations and price targets for individual stock tickers, capturing detailed rating breakdowns and statistical insights.
          * @param {DefaultApiGetBenzingaV1ConsensusRatingsTickerRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -31490,6 +32556,15 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getBenzingaV1Guidance(requestParameters.date, requestParameters.dateAnyOf, requestParameters.dateGt, requestParameters.dateGte, requestParameters.dateLt, requestParameters.dateLte, requestParameters.ticker, requestParameters.tickerAnyOf, requestParameters.tickerGt, requestParameters.tickerGte, requestParameters.tickerLt, requestParameters.tickerLte, requestParameters.positioning, requestParameters.positioningAnyOf, requestParameters.positioningGt, requestParameters.positioningGte, requestParameters.positioningLt, requestParameters.positioningLte, requestParameters.importance, requestParameters.importanceAnyOf, requestParameters.importanceGt, requestParameters.importanceGte, requestParameters.importanceLt, requestParameters.importanceLte, requestParameters.lastUpdated, requestParameters.lastUpdatedAnyOf, requestParameters.lastUpdatedGt, requestParameters.lastUpdatedGte, requestParameters.lastUpdatedLt, requestParameters.lastUpdatedLte, requestParameters.fiscalYear, requestParameters.fiscalYearAnyOf, requestParameters.fiscalYearGt, requestParameters.fiscalYearGte, requestParameters.fiscalYearLt, requestParameters.fiscalYearLte, requestParameters.fiscalPeriod, requestParameters.fiscalPeriodAnyOf, requestParameters.fiscalPeriodGt, requestParameters.fiscalPeriodGte, requestParameters.fiscalPeriodLt, requestParameters.fiscalPeriodLte, requestParameters.limit, requestParameters.sort, options).then((request) => request(axios, basePath));
         },
         /**
+         * Real-time, sentence-by-sentence transcripts of earnings calls and other corporate conference calls from Benzinga, delivered while the call is in progress and kept for 48 hours.
+         * @param {DefaultApiGetBenzingaV1LiveTranscriptsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBenzingaV1LiveTranscripts(requestParameters: DefaultApiGetBenzingaV1LiveTranscriptsRequest = {}, options?: RawAxiosRequestConfig): Promise<GetBenzingaV1LiveTranscripts200Response> {
+            return localVarFp.getBenzingaV1LiveTranscripts(requestParameters.ticker, requestParameters.tickerAnyOf, requestParameters.tickerGt, requestParameters.tickerGte, requestParameters.tickerLt, requestParameters.tickerLte, requestParameters.status, requestParameters.statusAnyOf, requestParameters.statusGt, requestParameters.statusGte, requestParameters.statusLt, requestParameters.statusLte, requestParameters.lastUpdated, requestParameters.lastUpdatedGt, requestParameters.lastUpdatedGte, requestParameters.lastUpdatedLt, requestParameters.lastUpdatedLte, requestParameters.limit, requestParameters.sort, options).then((request) => request(axios, basePath));
+        },
+        /**
          * This table contains analyst ratings and price target data from investment firms, tracking rating changes (upgrades, downgrades, initiates coverage, etc.) and price target adjustments for publicly traded companies. Each record includes the analyst details, company information, current and previous ratings/targets, and metadata like timestamps and Benzinga identifiers.
          * @param {DefaultApiGetBenzingaV1RatingsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -31497,6 +32572,15 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          */
         getBenzingaV1Ratings(requestParameters: DefaultApiGetBenzingaV1RatingsRequest = {}, options?: RawAxiosRequestConfig): Promise<GetBenzingaV1Ratings200Response> {
             return localVarFp.getBenzingaV1Ratings(requestParameters.date, requestParameters.dateAnyOf, requestParameters.dateGt, requestParameters.dateGte, requestParameters.dateLt, requestParameters.dateLte, requestParameters.ticker, requestParameters.tickerAnyOf, requestParameters.tickerGt, requestParameters.tickerGte, requestParameters.tickerLt, requestParameters.tickerLte, requestParameters.importance, requestParameters.importanceGt, requestParameters.importanceGte, requestParameters.importanceLt, requestParameters.importanceLte, requestParameters.lastUpdated, requestParameters.lastUpdatedGt, requestParameters.lastUpdatedGte, requestParameters.lastUpdatedLt, requestParameters.lastUpdatedLte, requestParameters.ratingAction, requestParameters.ratingActionAnyOf, requestParameters.ratingActionGt, requestParameters.ratingActionGte, requestParameters.ratingActionLt, requestParameters.ratingActionLte, requestParameters.priceTargetAction, requestParameters.priceTargetActionAnyOf, requestParameters.priceTargetActionGt, requestParameters.priceTargetActionGte, requestParameters.priceTargetActionLt, requestParameters.priceTargetActionLte, requestParameters.benzingaId, requestParameters.benzingaIdAnyOf, requestParameters.benzingaIdGt, requestParameters.benzingaIdGte, requestParameters.benzingaIdLt, requestParameters.benzingaIdLte, requestParameters.benzingaAnalystId, requestParameters.benzingaAnalystIdAnyOf, requestParameters.benzingaAnalystIdGt, requestParameters.benzingaAnalystIdGte, requestParameters.benzingaAnalystIdLt, requestParameters.benzingaAnalystIdLte, requestParameters.benzingaFirmId, requestParameters.benzingaFirmIdAnyOf, requestParameters.benzingaFirmIdGt, requestParameters.benzingaFirmIdGte, requestParameters.benzingaFirmIdLt, requestParameters.benzingaFirmIdLte, requestParameters.limit, requestParameters.sort, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Earnings and conference call transcripts from Benzinga, one row per transcript of each call\'s current version (live and final transcripts when both exist), with call details and confidence scores, kept current as Benzinga updates them.
+         * @param {DefaultApiGetBenzingaV1TranscriptsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBenzingaV1Transcripts(requestParameters: DefaultApiGetBenzingaV1TranscriptsRequest = {}, options?: RawAxiosRequestConfig): Promise<GetBenzingaV1Transcripts200Response> {
+            return localVarFp.getBenzingaV1Transcripts(requestParameters.ticker, requestParameters.tickerAnyOf, requestParameters.tickerGt, requestParameters.tickerGte, requestParameters.tickerLt, requestParameters.tickerLte, requestParameters.benzingaCallId, requestParameters.benzingaCallIdAnyOf, requestParameters.benzingaCallIdGt, requestParameters.benzingaCallIdGte, requestParameters.benzingaCallIdLt, requestParameters.benzingaCallIdLte, requestParameters.transcriptionMode, requestParameters.transcriptionModeAnyOf, requestParameters.transcriptionModeGt, requestParameters.transcriptionModeGte, requestParameters.transcriptionModeLt, requestParameters.transcriptionModeLte, requestParameters.status, requestParameters.statusAnyOf, requestParameters.startTime, requestParameters.startTimeGt, requestParameters.startTimeGte, requestParameters.startTimeLt, requestParameters.startTimeLte, requestParameters.lastUpdated, requestParameters.lastUpdatedGt, requestParameters.lastUpdatedGte, requestParameters.lastUpdatedLt, requestParameters.lastUpdatedLte, requestParameters.fiscalYear, requestParameters.fiscalYearGt, requestParameters.fiscalYearGte, requestParameters.fiscalYearLt, requestParameters.fiscalYearLte, requestParameters.fiscalPeriod, requestParameters.fiscalPeriodAnyOf, requestParameters.fiscalPeriodGt, requestParameters.fiscalPeriodGte, requestParameters.fiscalPeriodLt, requestParameters.fiscalPeriodLte, requestParameters.limit, requestParameters.sort, options).then((request) => request(axios, basePath));
         },
         /**
          * A comprehensive news article database from Benzinga, containing detailed information about financial news articles including metadata, content, and associated financial information.
@@ -33736,6 +34820,272 @@ export interface DefaultApiGetBenzingaV1BullsBearsSayRequest {
 }
 
 /**
+ * Request parameters for getBenzingaV1Calls operation in DefaultApi.
+ * @export
+ * @interface DefaultApiGetBenzingaV1CallsRequest
+ */
+export interface DefaultApiGetBenzingaV1CallsRequest {
+    /**
+     * The stock ticker symbol for the company associated with the conference call.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly ticker?: string
+
+    /**
+     * Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly tickerAnyOf?: string
+
+    /**
+     * Filter greater than the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly tickerGt?: string
+
+    /**
+     * Filter greater than or equal to the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly tickerGte?: string
+
+    /**
+     * Filter less than the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly tickerLt?: string
+
+    /**
+     * Filter less than or equal to the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly tickerLte?: string
+
+    /**
+     * The unique identifier used by Benzinga for the conference call.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly benzingaCallId?: string
+
+    /**
+     * Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly benzingaCallIdAnyOf?: string
+
+    /**
+     * Filter greater than the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly benzingaCallIdGt?: string
+
+    /**
+     * Filter greater than or equal to the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly benzingaCallIdGte?: string
+
+    /**
+     * Filter less than the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly benzingaCallIdLt?: string
+
+    /**
+     * Filter less than or equal to the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly benzingaCallIdLte?: string
+
+    /**
+     * The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.
+     * @type {'scheduled' | 'started' | 'in_progress' | 'live_completed' | 'completed' | 'failed' | 'invalid' | 'link_extraction_failed'}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly status?: GetBenzingaV1CallsStatusEnum
+
+    /**
+     * Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+     * @type {'scheduled' | 'started' | 'in_progress' | 'live_completed' | 'completed' | 'failed' | 'invalid' | 'link_extraction_failed'}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly statusAnyOf?: GetBenzingaV1CallsStatusAnyOfEnum
+
+    /**
+     * The timestamp (formatted as an ISO 8601 timestamp) when the conference call starts or started, as Benzinga reports it; a future time for a scheduled call. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly startTime?: string
+
+    /**
+     * Filter greater than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly startTimeGt?: string
+
+    /**
+     * Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly startTimeGte?: string
+
+    /**
+     * Filter less than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly startTimeLt?: string
+
+    /**
+     * Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly startTimeLte?: string
+
+    /**
+     * The timestamp (formatted as an ISO 8601 timestamp, UTC, microsecond precision) when Massive received this version of the call from Benzinga. A newer version of the call has a later value; delivering the same version again keeps its original time. Benzinga\&#39;s own update time is not this value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly lastUpdated?: string
+
+    /**
+     * Filter greater than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly lastUpdatedGt?: string
+
+    /**
+     * Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly lastUpdatedGte?: string
+
+    /**
+     * Filter less than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly lastUpdatedLt?: string
+
+    /**
+     * Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly lastUpdatedLte?: string
+
+    /**
+     * The fiscal year the call covers. Value must be an integer.
+     * @type {number}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly fiscalYear?: number
+
+    /**
+     * Filter greater than the value. Value must be an integer.
+     * @type {number}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly fiscalYearGt?: number
+
+    /**
+     * Filter greater than or equal to the value. Value must be an integer.
+     * @type {number}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly fiscalYearGte?: number
+
+    /**
+     * Filter less than the value. Value must be an integer.
+     * @type {number}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly fiscalYearLt?: number
+
+    /**
+     * Filter less than or equal to the value. Value must be an integer.
+     * @type {number}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly fiscalYearLte?: number
+
+    /**
+     * The fiscal period the call covers.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly fiscalPeriod?: string
+
+    /**
+     * Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly fiscalPeriodAnyOf?: string
+
+    /**
+     * Filter greater than the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly fiscalPeriodGt?: string
+
+    /**
+     * Filter greater than or equal to the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly fiscalPeriodGte?: string
+
+    /**
+     * Filter less than the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly fiscalPeriodLt?: string
+
+    /**
+     * Filter less than or equal to the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly fiscalPeriodLte?: string
+
+    /**
+     * Limit the maximum number of results returned. Defaults to \&#39;100\&#39; if not specified. The maximum allowed limit is \&#39;1000\&#39;.
+     * @type {number}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly limit?: number
+
+    /**
+     * A comma separated list of sort columns. For each column, append \&#39;.asc\&#39; or \&#39;.desc\&#39; to specify the sort direction. The sort column defaults to \&#39;start_time\&#39; if not specified. The sort order defaults to \&#39;desc\&#39; if not specified.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Calls
+     */
+    readonly sort?: string
+}
+
+/**
  * Request parameters for getBenzingaV1ConsensusRatingsTicker operation in DefaultApi.
  * @export
  * @interface DefaultApiGetBenzingaV1ConsensusRatingsTickerRequest
@@ -34576,6 +35926,146 @@ export interface DefaultApiGetBenzingaV1GuidanceRequest {
 }
 
 /**
+ * Request parameters for getBenzingaV1LiveTranscripts operation in DefaultApi.
+ * @export
+ * @interface DefaultApiGetBenzingaV1LiveTranscriptsRequest
+ */
+export interface DefaultApiGetBenzingaV1LiveTranscriptsRequest {
+    /**
+     * The stock ticker symbol for the company associated with the conference call.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1LiveTranscripts
+     */
+    readonly ticker?: string
+
+    /**
+     * Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1LiveTranscripts
+     */
+    readonly tickerAnyOf?: string
+
+    /**
+     * Filter greater than the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1LiveTranscripts
+     */
+    readonly tickerGt?: string
+
+    /**
+     * Filter greater than or equal to the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1LiveTranscripts
+     */
+    readonly tickerGte?: string
+
+    /**
+     * Filter less than the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1LiveTranscripts
+     */
+    readonly tickerLt?: string
+
+    /**
+     * Filter less than or equal to the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1LiveTranscripts
+     */
+    readonly tickerLte?: string
+
+    /**
+     * The type of row. Possible values: in_progress (a transcribed sentence), live_completed (a single row with no sentence that marks the end of the call), started (marks the start of a call).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1LiveTranscripts
+     */
+    readonly status?: string
+
+    /**
+     * Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1LiveTranscripts
+     */
+    readonly statusAnyOf?: string
+
+    /**
+     * Filter greater than the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1LiveTranscripts
+     */
+    readonly statusGt?: string
+
+    /**
+     * Filter greater than or equal to the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1LiveTranscripts
+     */
+    readonly statusGte?: string
+
+    /**
+     * Filter less than the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1LiveTranscripts
+     */
+    readonly statusLt?: string
+
+    /**
+     * Filter less than or equal to the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1LiveTranscripts
+     */
+    readonly statusLte?: string
+
+    /**
+     * The timestamp (formatted as an ISO 8601 timestamp) when this row was last updated. To fetch only new rows, filter with last_updated.gte and sort by last_updated ascending. Value must be an integer timestamp in milliseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1LiveTranscripts
+     */
+    readonly lastUpdated?: string
+
+    /**
+     * Filter greater than the value. Value must be an integer timestamp in milliseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1LiveTranscripts
+     */
+    readonly lastUpdatedGt?: string
+
+    /**
+     * Filter greater than or equal to the value. Value must be an integer timestamp in milliseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1LiveTranscripts
+     */
+    readonly lastUpdatedGte?: string
+
+    /**
+     * Filter less than the value. Value must be an integer timestamp in milliseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1LiveTranscripts
+     */
+    readonly lastUpdatedLt?: string
+
+    /**
+     * Filter less than or equal to the value. Value must be an integer timestamp in milliseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1LiveTranscripts
+     */
+    readonly lastUpdatedLte?: string
+
+    /**
+     * Limit the maximum number of results returned. Defaults to \&#39;100\&#39; if not specified. The maximum allowed limit is \&#39;1000\&#39;.
+     * @type {number}
+     * @memberof DefaultApiGetBenzingaV1LiveTranscripts
+     */
+    readonly limit?: number
+
+    /**
+     * A comma separated list of sort columns. For each column, append \&#39;.asc\&#39; or \&#39;.desc\&#39; to specify the sort direction. The sort column defaults to \&#39;last_updated\&#39; if not specified. The sort order defaults to \&#39;desc\&#39; if not specified.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1LiveTranscripts
+     */
+    readonly sort?: string
+}
+
+/**
  * Request parameters for getBenzingaV1Ratings operation in DefaultApi.
  * @export
  * @interface DefaultApiGetBenzingaV1RatingsRequest
@@ -34956,6 +36446,314 @@ export interface DefaultApiGetBenzingaV1RatingsRequest {
      * A comma separated list of sort columns. For each column, append \&#39;.asc\&#39; or \&#39;.desc\&#39; to specify the sort direction. The sort column defaults to \&#39;last_updated\&#39; if not specified. The sort order defaults to \&#39;desc\&#39; if not specified.
      * @type {string}
      * @memberof DefaultApiGetBenzingaV1Ratings
+     */
+    readonly sort?: string
+}
+
+/**
+ * Request parameters for getBenzingaV1Transcripts operation in DefaultApi.
+ * @export
+ * @interface DefaultApiGetBenzingaV1TranscriptsRequest
+ */
+export interface DefaultApiGetBenzingaV1TranscriptsRequest {
+    /**
+     * The stock ticker symbol for the company associated with the conference call.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly ticker?: string
+
+    /**
+     * Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly tickerAnyOf?: string
+
+    /**
+     * Filter greater than the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly tickerGt?: string
+
+    /**
+     * Filter greater than or equal to the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly tickerGte?: string
+
+    /**
+     * Filter less than the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly tickerLt?: string
+
+    /**
+     * Filter less than or equal to the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly tickerLte?: string
+
+    /**
+     * The unique identifier used by Benzinga for the conference call.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly benzingaCallId?: string
+
+    /**
+     * Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly benzingaCallIdAnyOf?: string
+
+    /**
+     * Filter greater than the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly benzingaCallIdGt?: string
+
+    /**
+     * Filter greater than or equal to the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly benzingaCallIdGte?: string
+
+    /**
+     * Filter less than the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly benzingaCallIdLt?: string
+
+    /**
+     * Filter less than or equal to the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly benzingaCallIdLte?: string
+
+    /**
+     * The mode of transcription. Possible values: live (transcribed in real time during the call), non_live (transcribed from the recording after the call ended), or null.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly transcriptionMode?: string
+
+    /**
+     * Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly transcriptionModeAnyOf?: string
+
+    /**
+     * Filter greater than the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly transcriptionModeGt?: string
+
+    /**
+     * Filter greater than or equal to the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly transcriptionModeGte?: string
+
+    /**
+     * Filter less than the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly transcriptionModeLt?: string
+
+    /**
+     * Filter less than or equal to the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly transcriptionModeLte?: string
+
+    /**
+     * The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.
+     * @type {'scheduled' | 'started' | 'in_progress' | 'live_completed' | 'completed' | 'failed' | 'invalid' | 'link_extraction_failed'}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly status?: GetBenzingaV1TranscriptsStatusEnum
+
+    /**
+     * Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+     * @type {'scheduled' | 'started' | 'in_progress' | 'live_completed' | 'completed' | 'failed' | 'invalid' | 'link_extraction_failed'}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly statusAnyOf?: GetBenzingaV1TranscriptsStatusAnyOfEnum
+
+    /**
+     * The timestamp (formatted as an ISO 8601 timestamp) when the conference call starts or started, as Benzinga reports it; a future time for a scheduled call. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly startTime?: string
+
+    /**
+     * Filter greater than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly startTimeGt?: string
+
+    /**
+     * Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly startTimeGte?: string
+
+    /**
+     * Filter less than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly startTimeLt?: string
+
+    /**
+     * Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly startTimeLte?: string
+
+    /**
+     * The timestamp (formatted as an ISO 8601 timestamp, UTC, microsecond precision) when Massive received this version of the call\&#39;s transcripts from Benzinga. A newer version (a growing live transcript, a final transcript, a correction) has a later value; delivering the same version again keeps its original time. Benzinga\&#39;s own update time is not this value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly lastUpdated?: string
+
+    /**
+     * Filter greater than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly lastUpdatedGt?: string
+
+    /**
+     * Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly lastUpdatedGte?: string
+
+    /**
+     * Filter less than the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly lastUpdatedLt?: string
+
+    /**
+     * Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted \&#39;yyyy-mm-dd\&#39;, or ISO 8601/RFC 3339 (e.g. \&#39;2024-05-28T20:27:41Z\&#39;).
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly lastUpdatedLte?: string
+
+    /**
+     * The fiscal year the call covers. Value must be an integer.
+     * @type {number}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly fiscalYear?: number
+
+    /**
+     * Filter greater than the value. Value must be an integer.
+     * @type {number}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly fiscalYearGt?: number
+
+    /**
+     * Filter greater than or equal to the value. Value must be an integer.
+     * @type {number}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly fiscalYearGte?: number
+
+    /**
+     * Filter less than the value. Value must be an integer.
+     * @type {number}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly fiscalYearLt?: number
+
+    /**
+     * Filter less than or equal to the value. Value must be an integer.
+     * @type {number}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly fiscalYearLte?: number
+
+    /**
+     * The fiscal period the call covers.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly fiscalPeriod?: string
+
+    /**
+     * Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly fiscalPeriodAnyOf?: string
+
+    /**
+     * Filter greater than the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly fiscalPeriodGt?: string
+
+    /**
+     * Filter greater than or equal to the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly fiscalPeriodGte?: string
+
+    /**
+     * Filter less than the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly fiscalPeriodLt?: string
+
+    /**
+     * Filter less than or equal to the value.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly fiscalPeriodLte?: string
+
+    /**
+     * Limit the maximum number of results returned. Defaults to \&#39;10\&#39; if not specified. The maximum allowed limit is \&#39;100\&#39;.
+     * @type {number}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
+     */
+    readonly limit?: number
+
+    /**
+     * A comma separated list of sort columns. For each column, append \&#39;.asc\&#39; or \&#39;.desc\&#39; to specify the sort direction. The sort column defaults to \&#39;start_time\&#39; if not specified. The sort order defaults to \&#39;desc\&#39; if not specified.
+     * @type {string}
+     * @memberof DefaultApiGetBenzingaV1Transcripts
      */
     readonly sort?: string
 }
@@ -48646,6 +50444,17 @@ export class DefaultApi extends BaseAPI {
     }
 
     /**
+     * Earnings and conference calls from Benzinga, one row per call with its current details: title, company, fiscal period, schedule and status, kept current as Benzinga updates them.
+     * @param {DefaultApiGetBenzingaV1CallsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DefaultApi
+     */
+    public getBenzingaV1Calls(requestParameters: DefaultApiGetBenzingaV1CallsRequest = {}, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).getBenzingaV1Calls(requestParameters.ticker, requestParameters.tickerAnyOf, requestParameters.tickerGt, requestParameters.tickerGte, requestParameters.tickerLt, requestParameters.tickerLte, requestParameters.benzingaCallId, requestParameters.benzingaCallIdAnyOf, requestParameters.benzingaCallIdGt, requestParameters.benzingaCallIdGte, requestParameters.benzingaCallIdLt, requestParameters.benzingaCallIdLte, requestParameters.status, requestParameters.statusAnyOf, requestParameters.startTime, requestParameters.startTimeGt, requestParameters.startTimeGte, requestParameters.startTimeLt, requestParameters.startTimeLte, requestParameters.lastUpdated, requestParameters.lastUpdatedGt, requestParameters.lastUpdatedGte, requestParameters.lastUpdatedLt, requestParameters.lastUpdatedLte, requestParameters.fiscalYear, requestParameters.fiscalYearGt, requestParameters.fiscalYearGte, requestParameters.fiscalYearLt, requestParameters.fiscalYearLte, requestParameters.fiscalPeriod, requestParameters.fiscalPeriodAnyOf, requestParameters.fiscalPeriodGt, requestParameters.fiscalPeriodGte, requestParameters.fiscalPeriodLt, requestParameters.fiscalPeriodLte, requestParameters.limit, requestParameters.sort, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * A comprehensive financial consensus ratings table that aggregates analyst recommendations and price targets for individual stock tickers, capturing detailed rating breakdowns and statistical insights.
      * @param {DefaultApiGetBenzingaV1ConsensusRatingsTickerRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -48690,6 +50499,17 @@ export class DefaultApi extends BaseAPI {
     }
 
     /**
+     * Real-time, sentence-by-sentence transcripts of earnings calls and other corporate conference calls from Benzinga, delivered while the call is in progress and kept for 48 hours.
+     * @param {DefaultApiGetBenzingaV1LiveTranscriptsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DefaultApi
+     */
+    public getBenzingaV1LiveTranscripts(requestParameters: DefaultApiGetBenzingaV1LiveTranscriptsRequest = {}, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).getBenzingaV1LiveTranscripts(requestParameters.ticker, requestParameters.tickerAnyOf, requestParameters.tickerGt, requestParameters.tickerGte, requestParameters.tickerLt, requestParameters.tickerLte, requestParameters.status, requestParameters.statusAnyOf, requestParameters.statusGt, requestParameters.statusGte, requestParameters.statusLt, requestParameters.statusLte, requestParameters.lastUpdated, requestParameters.lastUpdatedGt, requestParameters.lastUpdatedGte, requestParameters.lastUpdatedLt, requestParameters.lastUpdatedLte, requestParameters.limit, requestParameters.sort, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * This table contains analyst ratings and price target data from investment firms, tracking rating changes (upgrades, downgrades, initiates coverage, etc.) and price target adjustments for publicly traded companies. Each record includes the analyst details, company information, current and previous ratings/targets, and metadata like timestamps and Benzinga identifiers.
      * @param {DefaultApiGetBenzingaV1RatingsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -48698,6 +50518,17 @@ export class DefaultApi extends BaseAPI {
      */
     public getBenzingaV1Ratings(requestParameters: DefaultApiGetBenzingaV1RatingsRequest = {}, options?: RawAxiosRequestConfig) {
         return DefaultApiFp(this.configuration).getBenzingaV1Ratings(requestParameters.date, requestParameters.dateAnyOf, requestParameters.dateGt, requestParameters.dateGte, requestParameters.dateLt, requestParameters.dateLte, requestParameters.ticker, requestParameters.tickerAnyOf, requestParameters.tickerGt, requestParameters.tickerGte, requestParameters.tickerLt, requestParameters.tickerLte, requestParameters.importance, requestParameters.importanceGt, requestParameters.importanceGte, requestParameters.importanceLt, requestParameters.importanceLte, requestParameters.lastUpdated, requestParameters.lastUpdatedGt, requestParameters.lastUpdatedGte, requestParameters.lastUpdatedLt, requestParameters.lastUpdatedLte, requestParameters.ratingAction, requestParameters.ratingActionAnyOf, requestParameters.ratingActionGt, requestParameters.ratingActionGte, requestParameters.ratingActionLt, requestParameters.ratingActionLte, requestParameters.priceTargetAction, requestParameters.priceTargetActionAnyOf, requestParameters.priceTargetActionGt, requestParameters.priceTargetActionGte, requestParameters.priceTargetActionLt, requestParameters.priceTargetActionLte, requestParameters.benzingaId, requestParameters.benzingaIdAnyOf, requestParameters.benzingaIdGt, requestParameters.benzingaIdGte, requestParameters.benzingaIdLt, requestParameters.benzingaIdLte, requestParameters.benzingaAnalystId, requestParameters.benzingaAnalystIdAnyOf, requestParameters.benzingaAnalystIdGt, requestParameters.benzingaAnalystIdGte, requestParameters.benzingaAnalystIdLt, requestParameters.benzingaAnalystIdLte, requestParameters.benzingaFirmId, requestParameters.benzingaFirmIdAnyOf, requestParameters.benzingaFirmIdGt, requestParameters.benzingaFirmIdGte, requestParameters.benzingaFirmIdLt, requestParameters.benzingaFirmIdLte, requestParameters.limit, requestParameters.sort, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Earnings and conference call transcripts from Benzinga, one row per transcript of each call\'s current version (live and final transcripts when both exist), with call details and confidence scores, kept current as Benzinga updates them.
+     * @param {DefaultApiGetBenzingaV1TranscriptsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DefaultApi
+     */
+    public getBenzingaV1Transcripts(requestParameters: DefaultApiGetBenzingaV1TranscriptsRequest = {}, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).getBenzingaV1Transcripts(requestParameters.ticker, requestParameters.tickerAnyOf, requestParameters.tickerGt, requestParameters.tickerGte, requestParameters.tickerLt, requestParameters.tickerLte, requestParameters.benzingaCallId, requestParameters.benzingaCallIdAnyOf, requestParameters.benzingaCallIdGt, requestParameters.benzingaCallIdGte, requestParameters.benzingaCallIdLt, requestParameters.benzingaCallIdLte, requestParameters.transcriptionMode, requestParameters.transcriptionModeAnyOf, requestParameters.transcriptionModeGt, requestParameters.transcriptionModeGte, requestParameters.transcriptionModeLt, requestParameters.transcriptionModeLte, requestParameters.status, requestParameters.statusAnyOf, requestParameters.startTime, requestParameters.startTimeGt, requestParameters.startTimeGte, requestParameters.startTimeLt, requestParameters.startTimeLte, requestParameters.lastUpdated, requestParameters.lastUpdatedGt, requestParameters.lastUpdatedGte, requestParameters.lastUpdatedLt, requestParameters.lastUpdatedLte, requestParameters.fiscalYear, requestParameters.fiscalYearGt, requestParameters.fiscalYearGte, requestParameters.fiscalYearLt, requestParameters.fiscalYearLte, requestParameters.fiscalPeriod, requestParameters.fiscalPeriodAnyOf, requestParameters.fiscalPeriodGt, requestParameters.fiscalPeriodGte, requestParameters.fiscalPeriodLt, requestParameters.fiscalPeriodLte, requestParameters.limit, requestParameters.sort, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -50317,6 +52148,62 @@ export class DefaultApi extends BaseAPI {
 export enum AggregatesV1SortEnum {
     WindowStartAsc = 'window_start.asc',
     WindowStartDesc = 'window_start.desc'
+}
+/**
+  * @export
+  * @enum {string}
+  */
+export enum GetBenzingaV1CallsStatusEnum {
+    Scheduled = 'scheduled',
+    Started = 'started',
+    InProgress = 'in_progress',
+    LiveCompleted = 'live_completed',
+    Completed = 'completed',
+    Failed = 'failed',
+    Invalid = 'invalid',
+    LinkExtractionFailed = 'link_extraction_failed'
+}
+/**
+  * @export
+  * @enum {string}
+  */
+export enum GetBenzingaV1CallsStatusAnyOfEnum {
+    Scheduled = 'scheduled',
+    Started = 'started',
+    InProgress = 'in_progress',
+    LiveCompleted = 'live_completed',
+    Completed = 'completed',
+    Failed = 'failed',
+    Invalid = 'invalid',
+    LinkExtractionFailed = 'link_extraction_failed'
+}
+/**
+  * @export
+  * @enum {string}
+  */
+export enum GetBenzingaV1TranscriptsStatusEnum {
+    Scheduled = 'scheduled',
+    Started = 'started',
+    InProgress = 'in_progress',
+    LiveCompleted = 'live_completed',
+    Completed = 'completed',
+    Failed = 'failed',
+    Invalid = 'invalid',
+    LinkExtractionFailed = 'link_extraction_failed'
+}
+/**
+  * @export
+  * @enum {string}
+  */
+export enum GetBenzingaV1TranscriptsStatusAnyOfEnum {
+    Scheduled = 'scheduled',
+    Started = 'started',
+    InProgress = 'in_progress',
+    LiveCompleted = 'live_completed',
+    Completed = 'completed',
+    Failed = 'failed',
+    Invalid = 'invalid',
+    LinkExtractionFailed = 'link_extraction_failed'
 }
 /**
   * @export
