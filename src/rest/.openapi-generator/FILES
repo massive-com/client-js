@@ -317,6 +317,8 @@ docs/GetTmxV1CorporateEvents200Response.md
 docs/GetTmxV1CorporateEvents200ResponseResultsInner.md
 docs/GetV1ReferenceIpos200Response.md
 docs/GetV1ReferenceIpos200ResponseResultsInner.md
+docs/GetV2AggsGroupedLocaleUsMarketIndicesDate200Response.md
+docs/GetV2AggsGroupedLocaleUsMarketIndicesDate200ResponseResultsInner.md
 docs/IndexAggsBase.md
 docs/IndicesGroupedResults.md
 docs/IndicesOpenClose.md
