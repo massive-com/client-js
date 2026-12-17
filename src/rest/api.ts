@@ -10625,6 +10625,76 @@ export interface GetV1ReferenceIpos200ResponseResultsInner {
      */
     'us_code'?: string;
 }
+export interface GetV2AggsGroupedLocaleUsMarketIndicesDate200Response {
+    /**
+     * Whether or not this response was adjusted for splits.
+     */
+    'adjusted': boolean;
+    /**
+     * The number of results. Omitted when there are none.
+     */
+    'count'?: number;
+    /**
+     * If present, this value can be used to fetch the next page.
+     */
+    'next_url'?: string;
+    /**
+     * The number of aggregates used to generate the response.
+     */
+    'queryCount': number;
+    /**
+     * A request id assigned by the server.
+     */
+    'request_id': string;
+    /**
+     * The results for this request. Omitted when there are none.
+     */
+    'results'?: Array<GetV2AggsGroupedLocaleUsMarketIndicesDate200ResponseResultsInner>;
+    /**
+     * The total number of results for this request.
+     */
+    'resultsCount': number;
+    /**
+     * The status of this request\'s response. DELAYED when the results are delayed by your plan.
+     */
+    'status': GetV2AggsGroupedLocaleUsMarketIndicesDate200ResponseStatusEnum;
+}
+
+export enum GetV2AggsGroupedLocaleUsMarketIndicesDate200ResponseStatusEnum {
+    Ok = 'OK',
+    Delayed = 'DELAYED'
+}
+
+export interface GetV2AggsGroupedLocaleUsMarketIndicesDate200ResponseResultsInner {
+    /**
+     * The exchange symbol that this index is traded under.
+     */
+    'T': string;
+    /**
+     * The close value for the index in the given time period.
+     */
+    'c'?: number;
+    /**
+     * The highest value for the index in the given time period.
+     */
+    'h'?: number;
+    /**
+     * The lowest value for the index in the given time period.
+     */
+    'l'?: number;
+    /**
+     * The open value for the index in the given time period.
+     */
+    'o'?: number;
+    /**
+     * The Unix millisecond timestamp for the end of the aggregate window (16:00 America/New_York on the trading date).
+     */
+    't': number;
+    /**
+     * The trading volume for the index in the given time period. Always 0 for indices.
+     */
+    'v': number;
+}
 export interface IndexAggsBase {
     /**
      * The number of aggregates (minute or day) used to generate the response.
@@ -27425,6 +27495,52 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Retrieve the daily open, high, low, and close (OHLC) values for every index on a specified trading date. Each record holds one index\'s daily bar, giving a market-wide snapshot of index levels for that day in a single request.  This endpoint replaces the Go aggs API\'s grouped daily endpoint for indices and keeps its response shape (`queryCount`, `resultsCount`, `adjusted`, `count`, and a `DELAYED` status for delayed plans).  Use Cases: Market-wide index analysis, daily index snapshots, historical research.
+         * @param {string} date The trading date to return bars for (formatted as YYYY-MM-DD).
+         * @param {string} [sort] A comma separated list of sort columns. For each column, append \&#39;.asc\&#39; or \&#39;.desc\&#39; to specify the sort direction. The sort column defaults to \&#39;ticker\&#39; if not specified. The sort order defaults to \&#39;asc\&#39; if not specified.
+         * @param {number} [limit] Limit the maximum number of results returned. Defaults to \&#39;50000\&#39; if not specified. The maximum allowed limit is \&#39;50000\&#39;.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getV2AggsGroupedLocaleUsMarketIndicesDate: async (date: string, sort?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'date' is not null or undefined
+            assertParamExists('getV2AggsGroupedLocaleUsMarketIndicesDate', 'date', date)
+            const localVarPath = `/v2/aggs/grouped/locale/us/market/indices/{date}`
+                .replace(`{${"date"}}`, encodeURIComponent(String(date)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication apiKey required
+            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
+
+            if (sort !== undefined) {
+                localVarQueryParameter['sort'] = sort;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * List all conditions that Massive uses.
          * @summary Conditions
          * @param {ListConditionsAssetClassEnum} [assetClass] Filter for conditions within a given asset class.
@@ -32183,6 +32299,20 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Retrieve the daily open, high, low, and close (OHLC) values for every index on a specified trading date. Each record holds one index\'s daily bar, giving a market-wide snapshot of index levels for that day in a single request.  This endpoint replaces the Go aggs API\'s grouped daily endpoint for indices and keeps its response shape (`queryCount`, `resultsCount`, `adjusted`, `count`, and a `DELAYED` status for delayed plans).  Use Cases: Market-wide index analysis, daily index snapshots, historical research.
+         * @param {string} date The trading date to return bars for (formatted as YYYY-MM-DD).
+         * @param {string} [sort] A comma separated list of sort columns. For each column, append \&#39;.asc\&#39; or \&#39;.desc\&#39; to specify the sort direction. The sort column defaults to \&#39;ticker\&#39; if not specified. The sort order defaults to \&#39;asc\&#39; if not specified.
+         * @param {number} [limit] Limit the maximum number of results returned. Defaults to \&#39;50000\&#39; if not specified. The maximum allowed limit is \&#39;50000\&#39;.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getV2AggsGroupedLocaleUsMarketIndicesDate(date: string, sort?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<GetV2AggsGroupedLocaleUsMarketIndicesDate200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getV2AggsGroupedLocaleUsMarketIndicesDate(date, sort, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DefaultApi.getV2AggsGroupedLocaleUsMarketIndicesDate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * List all conditions that Massive uses.
          * @summary Conditions
          * @param {ListConditionsAssetClassEnum} [assetClass] Filter for conditions within a given asset class.
@@ -33822,6 +33952,15 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          */
         getV1ReferenceIpos(requestParameters: DefaultApiGetV1ReferenceIposRequest = {}, options?: RawAxiosRequestConfig): Promise<GetV1ReferenceIpos200Response> {
             return localVarFp.getV1ReferenceIpos(requestParameters.ticker, requestParameters.tickerAnyOf, requestParameters.tickerGt, requestParameters.tickerGte, requestParameters.tickerLt, requestParameters.tickerLte, requestParameters.usCode, requestParameters.usCodeAnyOf, requestParameters.usCodeGt, requestParameters.usCodeGte, requestParameters.usCodeLt, requestParameters.usCodeLte, requestParameters.isin, requestParameters.isinAnyOf, requestParameters.isinGt, requestParameters.isinGte, requestParameters.isinLt, requestParameters.isinLte, requestParameters.listingDate, requestParameters.listingDateGt, requestParameters.listingDateGte, requestParameters.listingDateLt, requestParameters.listingDateLte, requestParameters.ipoStatus, requestParameters.ipoStatusAnyOf, requestParameters.limit, requestParameters.sort, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Retrieve the daily open, high, low, and close (OHLC) values for every index on a specified trading date. Each record holds one index\'s daily bar, giving a market-wide snapshot of index levels for that day in a single request.  This endpoint replaces the Go aggs API\'s grouped daily endpoint for indices and keeps its response shape (`queryCount`, `resultsCount`, `adjusted`, `count`, and a `DELAYED` status for delayed plans).  Use Cases: Market-wide index analysis, daily index snapshots, historical research.
+         * @param {DefaultApiGetV2AggsGroupedLocaleUsMarketIndicesDateRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getV2AggsGroupedLocaleUsMarketIndicesDate(requestParameters: DefaultApiGetV2AggsGroupedLocaleUsMarketIndicesDateRequest, options?: RawAxiosRequestConfig): Promise<GetV2AggsGroupedLocaleUsMarketIndicesDate200Response> {
+            return localVarFp.getV2AggsGroupedLocaleUsMarketIndicesDate(requestParameters.date, requestParameters.sort, requestParameters.limit, options).then((request) => request(axios, basePath));
         },
         /**
          * List all conditions that Massive uses.
@@ -49408,6 +49547,34 @@ export interface DefaultApiGetV1ReferenceIposRequest {
 }
 
 /**
+ * Request parameters for getV2AggsGroupedLocaleUsMarketIndicesDate operation in DefaultApi.
+ * @export
+ * @interface DefaultApiGetV2AggsGroupedLocaleUsMarketIndicesDateRequest
+ */
+export interface DefaultApiGetV2AggsGroupedLocaleUsMarketIndicesDateRequest {
+    /**
+     * The trading date to return bars for (formatted as YYYY-MM-DD).
+     * @type {string}
+     * @memberof DefaultApiGetV2AggsGroupedLocaleUsMarketIndicesDate
+     */
+    readonly date: string
+
+    /**
+     * A comma separated list of sort columns. For each column, append \&#39;.asc\&#39; or \&#39;.desc\&#39; to specify the sort direction. The sort column defaults to \&#39;ticker\&#39; if not specified. The sort order defaults to \&#39;asc\&#39; if not specified.
+     * @type {string}
+     * @memberof DefaultApiGetV2AggsGroupedLocaleUsMarketIndicesDate
+     */
+    readonly sort?: string
+
+    /**
+     * Limit the maximum number of results returned. Defaults to \&#39;50000\&#39; if not specified. The maximum allowed limit is \&#39;50000\&#39;.
+     * @type {number}
+     * @memberof DefaultApiGetV2AggsGroupedLocaleUsMarketIndicesDate
+     */
+    readonly limit?: number
+}
+
+/**
  * Request parameters for listConditions operation in DefaultApi.
  * @export
  * @interface DefaultApiListConditionsRequest
@@ -52030,6 +52197,17 @@ export class DefaultApi extends BaseAPI {
      */
     public getV1ReferenceIpos(requestParameters: DefaultApiGetV1ReferenceIposRequest = {}, options?: RawAxiosRequestConfig) {
         return DefaultApiFp(this.configuration).getV1ReferenceIpos(requestParameters.ticker, requestParameters.tickerAnyOf, requestParameters.tickerGt, requestParameters.tickerGte, requestParameters.tickerLt, requestParameters.tickerLte, requestParameters.usCode, requestParameters.usCodeAnyOf, requestParameters.usCodeGt, requestParameters.usCodeGte, requestParameters.usCodeLt, requestParameters.usCodeLte, requestParameters.isin, requestParameters.isinAnyOf, requestParameters.isinGt, requestParameters.isinGte, requestParameters.isinLt, requestParameters.isinLte, requestParameters.listingDate, requestParameters.listingDateGt, requestParameters.listingDateGte, requestParameters.listingDateLt, requestParameters.listingDateLte, requestParameters.ipoStatus, requestParameters.ipoStatusAnyOf, requestParameters.limit, requestParameters.sort, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Retrieve the daily open, high, low, and close (OHLC) values for every index on a specified trading date. Each record holds one index\'s daily bar, giving a market-wide snapshot of index levels for that day in a single request.  This endpoint replaces the Go aggs API\'s grouped daily endpoint for indices and keeps its response shape (`queryCount`, `resultsCount`, `adjusted`, `count`, and a `DELAYED` status for delayed plans).  Use Cases: Market-wide index analysis, daily index snapshots, historical research.
+     * @param {DefaultApiGetV2AggsGroupedLocaleUsMarketIndicesDateRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DefaultApi
+     */
+    public getV2AggsGroupedLocaleUsMarketIndicesDate(requestParameters: DefaultApiGetV2AggsGroupedLocaleUsMarketIndicesDateRequest, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).getV2AggsGroupedLocaleUsMarketIndicesDate(requestParameters.date, requestParameters.sort, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

@@ -43041,6 +43041,213 @@
         }
       }
     },
+    "/v2/aggs/grouped/locale/us/market/indices/{date}": {
+      "get": {
+        "description": "Retrieve the daily open, high, low, and close (OHLC) values for every index on a specified trading date. Each record holds one index's daily bar, giving a market-wide snapshot of index levels for that day in a single request.\n\nThis endpoint replaces the Go aggs API's grouped daily endpoint for indices and keeps its response shape (`queryCount`, `resultsCount`, `adjusted`, `count`, and a `DELAYED` status for delayed plans).\n\nUse Cases: Market-wide index analysis, daily index snapshots, historical research.",
+        "operationId": "get_v2_aggs_grouped_locale_us_market_indices_date",
+        "parameters": [
+          {
+            "description": "A comma separated list of sort columns. For each column, append '.asc' or '.desc' to specify the sort direction. The sort column defaults to 'ticker' if not specified. The sort order defaults to 'asc' if not specified.",
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "default": "ticker.asc",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Limit the maximum number of results returned. Defaults to '50000' if not specified. The maximum allowed limit is '50000'.",
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 50000,
+              "maximum": 50000,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "The trading date to return bars for (formatted as YYYY-MM-DD).",
+            "in": "path",
+            "name": "date",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "adjusted": true,
+                  "count": 2,
+                  "queryCount": 2,
+                  "request_id": "e66624ec57b9c81fefdbdb82eaf2798c",
+                  "results": [
+                    {
+                      "T": "I:NDX",
+                      "c": 27197.15243444967,
+                      "h": 27621.64142511239,
+                      "l": 27149.14665988414,
+                      "o": 27543.6445197819,
+                      "t": 1794862800000,
+                      "v": 0
+                    },
+                    {
+                      "T": "I:SPX",
+                      "c": 7416.59,
+                      "h": 7515.6,
+                      "l": 7400.15,
+                      "o": 7513.98,
+                      "t": 1794862800000,
+                      "v": 0
+                    }
+                  ],
+                  "resultsCount": 2,
+                  "status": "OK"
+                },
+                "schema": {
+                  "properties": {
+                    "adjusted": {
+                      "description": "Whether or not this response was adjusted for splits.",
+                      "type": "boolean"
+                    },
+                    "count": {
+                      "description": "The number of results. Omitted when there are none.",
+                      "type": "integer"
+                    },
+                    "next_url": {
+                      "description": "If present, this value can be used to fetch the next page.",
+                      "type": "string"
+                    },
+                    "queryCount": {
+                      "description": "The number of aggregates used to generate the response.",
+                      "type": "integer"
+                    },
+                    "request_id": {
+                      "description": "A request id assigned by the server.",
+                      "type": "string"
+                    },
+                    "results": {
+                      "description": "The results for this request. Omitted when there are none.",
+                      "items": {
+                        "properties": {
+                          "T": {
+                            "description": "The exchange symbol that this index is traded under.",
+                            "type": "string"
+                          },
+                          "c": {
+                            "description": "The close value for the index in the given time period.",
+                            "format": "double",
+                            "type": "number"
+                          },
+                          "h": {
+                            "description": "The highest value for the index in the given time period.",
+                            "format": "double",
+                            "type": "number"
+                          },
+                          "l": {
+                            "description": "The lowest value for the index in the given time period.",
+                            "format": "double",
+                            "type": "number"
+                          },
+                          "o": {
+                            "description": "The open value for the index in the given time period.",
+                            "format": "double",
+                            "type": "number"
+                          },
+                          "t": {
+                            "description": "The Unix millisecond timestamp for the end of the aggregate window (16:00 America/New_York on the trading date).",
+                            "format": "int64",
+                            "type": "integer"
+                          },
+                          "v": {
+                            "description": "The trading volume for the index in the given time period. Always 0 for indices.",
+                            "format": "int64",
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "T",
+                          "v",
+                          "t"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "resultsCount": {
+                      "description": "The total number of results for this request.",
+                      "type": "integer"
+                    },
+                    "status": {
+                      "description": "The status of this request's response. DELAYED when the results are delayed by your plan.",
+                      "enum": [
+                        "OK",
+                        "DELAYED"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "queryCount",
+                    "resultsCount",
+                    "adjusted",
+                    "status",
+                    "request_id"
+                  ],
+                  "type": "object"
+                }
+              },
+              "application/vnd.apache.arrow.file": {
+                "schema": {
+                  "description": "An Apache Arrow IPC file. Its record batch columns match the fields of the entries in the JSON response's `results` array."
+                }
+              }
+            },
+            "description": "A list of results."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "description": "A message describing the source of the error.",
+                      "type": "string"
+                    },
+                    "request_id": {
+                      "description": "A request id assigned by the server.",
+                      "type": "string"
+                    },
+                    "status": {
+                      "description": "The status of this request's response.",
+                      "enum": [
+                        "ERROR"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "request_id",
+                    "error"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "An error message."
+          }
+        },
+        "tags": [
+          "default"
+        ],
+        "x-polygon-experimental": true
+      }
+    },
     "/v2/aggs/grouped/locale/us/market/stocks/{date}": {
       "get": {
         "description": "Get the daily open, high, low, and close (OHLC) for the entire stocks/equities markets.\n",
