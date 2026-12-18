@@ -29110,7 +29110,7 @@
             }
           },
           {
-            "description": "Dividend yield, calculated as annual dividends per share divided by stock price, measuring the income return on investment. Value must be a floating point number.",
+            "description": "Dividend yield, calculated as the sum of regular cash dividends per share with an ex-dividend date in the trailing twelve months, divided by the latest close price. Special, supplemental, and irregular dividends are excluded so the value reflects the recurring payout, and amounts are split-adjusted to the current share basis. Because it is a trailing measure it reflects dividends actually paid over the prior year, so it lags a recent dividend increase or cut until a full year has elapsed. In a small number of cases the trailing-year window contains one more or one fewer payment than the stated payment frequency, slightly over- or understating the yield. Not populated for securities that lack a common-share count, such as preferred shares and warrants. Value must be a floating point number.",
             "in": "query",
             "name": "dividend_yield",
             "schema": {
@@ -29704,7 +29704,7 @@
                             "type": "number"
                           },
                           "dividend_yield": {
-                            "description": "Dividend yield, calculated as annual dividends per share divided by stock price, measuring the income return on investment.",
+                            "description": "Dividend yield, calculated as the sum of regular cash dividends per share with an ex-dividend date in the trailing twelve months, divided by the latest close price. Special, supplemental, and irregular dividends are excluded so the value reflects the recurring payout, and amounts are split-adjusted to the current share basis. Because it is a trailing measure it reflects dividends actually paid over the prior year, so it lags a recent dividend increase or cut until a full year has elapsed. In a small number of cases the trailing-year window contains one more or one fewer payment than the stated payment frequency, slightly over- or understating the yield. Not populated for securities that lack a common-share count, such as preferred shares and warrants.",
                             "format": "double",
                             "type": "number"
                           },
