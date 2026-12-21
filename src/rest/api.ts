@@ -9163,7 +9163,7 @@ export interface GetStocksFinancialsV1Ratios200ResponseResultsInner {
      */
     'debt_to_equity'?: number;
     /**
-     * Dividend yield, calculated as annual dividends per share divided by stock price, measuring the income return on investment.
+     * Dividend yield, calculated as the sum of regular cash dividends per share with an ex-dividend date in the trailing twelve months, divided by the latest close price. Special, supplemental, and irregular dividends are excluded so the value reflects the recurring payout, and amounts are split-adjusted to the current share basis. Because it is a trailing measure it reflects dividends actually paid over the prior year, so it lags a recent dividend increase or cut until a full year has elapsed. In a small number of cases the trailing-year window contains one more or one fewer payment than the stated payment frequency, slightly over- or understating the yield. Not populated for securities that lack a common-share count, such as preferred shares and warrants.
      */
     'dividend_yield'?: number;
     /**
@@ -24660,7 +24660,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
          * @param {number} [priceToFreeCashFlowGte] Filter greater than or equal to the value. Value must be a floating point number.
          * @param {number} [priceToFreeCashFlowLt] Filter less than the value. Value must be a floating point number.
          * @param {number} [priceToFreeCashFlowLte] Filter less than or equal to the value. Value must be a floating point number.
-         * @param {number} [dividendYield] Dividend yield, calculated as annual dividends per share divided by stock price, measuring the income return on investment. Value must be a floating point number.
+         * @param {number} [dividendYield] Dividend yield, calculated as the sum of regular cash dividends per share with an ex-dividend date in the trailing twelve months, divided by the latest close price. Special, supplemental, and irregular dividends are excluded so the value reflects the recurring payout, and amounts are split-adjusted to the current share basis. Because it is a trailing measure it reflects dividends actually paid over the prior year, so it lags a recent dividend increase or cut until a full year has elapsed. In a small number of cases the trailing-year window contains one more or one fewer payment than the stated payment frequency, slightly over- or understating the yield. Not populated for securities that lack a common-share count, such as preferred shares and warrants. Value must be a floating point number.
          * @param {number} [dividendYieldGt] Filter greater than the value. Value must be a floating point number.
          * @param {number} [dividendYieldGte] Filter greater than or equal to the value. Value must be a floating point number.
          * @param {number} [dividendYieldLt] Filter less than the value. Value must be a floating point number.
@@ -31663,7 +31663,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {number} [priceToFreeCashFlowGte] Filter greater than or equal to the value. Value must be a floating point number.
          * @param {number} [priceToFreeCashFlowLt] Filter less than the value. Value must be a floating point number.
          * @param {number} [priceToFreeCashFlowLte] Filter less than or equal to the value. Value must be a floating point number.
-         * @param {number} [dividendYield] Dividend yield, calculated as annual dividends per share divided by stock price, measuring the income return on investment. Value must be a floating point number.
+         * @param {number} [dividendYield] Dividend yield, calculated as the sum of regular cash dividends per share with an ex-dividend date in the trailing twelve months, divided by the latest close price. Special, supplemental, and irregular dividends are excluded so the value reflects the recurring payout, and amounts are split-adjusted to the current share basis. Because it is a trailing measure it reflects dividends actually paid over the prior year, so it lags a recent dividend increase or cut until a full year has elapsed. In a small number of cases the trailing-year window contains one more or one fewer payment than the stated payment frequency, slightly over- or understating the yield. Not populated for securities that lack a common-share count, such as preferred shares and warrants. Value must be a floating point number.
          * @param {number} [dividendYieldGt] Filter greater than the value. Value must be a floating point number.
          * @param {number} [dividendYieldGte] Filter greater than or equal to the value. Value must be a floating point number.
          * @param {number} [dividendYieldLt] Filter less than the value. Value must be a floating point number.
@@ -46774,7 +46774,7 @@ export interface DefaultApiGetStocksFinancialsV1RatiosRequest {
     readonly priceToFreeCashFlowLte?: number
 
     /**
-     * Dividend yield, calculated as annual dividends per share divided by stock price, measuring the income return on investment. Value must be a floating point number.
+     * Dividend yield, calculated as the sum of regular cash dividends per share with an ex-dividend date in the trailing twelve months, divided by the latest close price. Special, supplemental, and irregular dividends are excluded so the value reflects the recurring payout, and amounts are split-adjusted to the current share basis. Because it is a trailing measure it reflects dividends actually paid over the prior year, so it lags a recent dividend increase or cut until a full year has elapsed. In a small number of cases the trailing-year window contains one more or one fewer payment than the stated payment frequency, slightly over- or understating the yield. Not populated for securities that lack a common-share count, such as preferred shares and warrants. Value must be a floating point number.
      * @type {number}
      * @memberof DefaultApiGetStocksFinancialsV1Ratios
      */
