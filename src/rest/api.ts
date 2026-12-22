@@ -5931,6 +5931,10 @@ export interface GetOptionsOpenClose200Response {
      */
     'otc'?: boolean;
     /**
+     * The first price of the ticker symbol in overnight trading.
+     */
+    'overnightTrading'?: number;
+    /**
      * The open price of the ticker symbol in pre-market trading.
      */
     'preMarket'?: number;
@@ -6719,7 +6723,7 @@ export interface GetOptionsV1OpenInterest200ResponseResultsInner {
      */
     'contract_type'?: string;
     /**
-     * The trading date the open interest applies to (formatted as YYYY-MM-DD).
+     * The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session.
      */
     'date': string;
     /**
@@ -6772,7 +6776,7 @@ export enum GetOptionsV1OpenInterestUnderlying200ResponseStatusEnum {
 
 export interface GetOptionsV1OpenInterestUnderlying200ResponseResultsInner {
     /**
-     * The trading date the open interest applies to (formatted as YYYY-MM-DD).
+     * The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session.
      */
     'date': string;
     /**
@@ -9163,7 +9167,7 @@ export interface GetStocksFinancialsV1Ratios200ResponseResultsInner {
      */
     'debt_to_equity'?: number;
     /**
-     * Dividend yield, calculated as annual dividends per share divided by stock price, measuring the income return on investment.
+     * Dividend yield, calculated as the sum of regular cash dividends per share with an ex-dividend date in the trailing twelve months, divided by the latest close price. Special, supplemental, and irregular dividends are excluded so the value reflects the recurring payout, and amounts are split-adjusted to the current share basis. Because it is a trailing measure it reflects dividends actually paid over the prior year, so it lags a recent dividend increase or cut until a full year has elapsed. In a small number of cases the trailing-year window contains one more or one fewer payment than the stated payment frequency, slightly over- or understating the yield. Not populated for securities that lack a common-share count, such as preferred shares and warrants.
      */
     'dividend_yield'?: number;
     /**
@@ -11754,6 +11758,10 @@ export interface MarketStatus {
      */
     'market'?: string;
     /**
+     * Whether or not the market is in overnight hours (9:00 PM to 4:00 AM ET).
+     */
+    'overnight'?: boolean;
+    /**
      * The current time of the server.
      */
     'serverTime'?: string;
@@ -12064,6 +12072,10 @@ export interface StocksOpenClose {
      * Whether or not this aggregate is for an OTC ticker. This field will be left off if false.
      */
     'otc'?: boolean;
+    /**
+     * The first price of the ticker symbol in overnight trading.
+     */
+    'overnightTrading'?: number;
     /**
      * The open price of the ticker symbol in pre-market trading.
      */
@@ -21632,7 +21644,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
          * @param {string} [expirationDateGte] Filter greater than or equal to the value. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
          * @param {string} [expirationDateLt] Filter less than the value. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
          * @param {string} [expirationDateLte] Filter less than or equal to the value. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
-         * @param {string} [date] The trading date the open interest applies to (formatted as YYYY-MM-DD). Value must be formatted \&#39;yyyy-mm-dd\&#39;.
+         * @param {string} [date] The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
          * @param {string} [dateGt] Filter greater than the value. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
          * @param {string} [dateGte] Filter greater than or equal to the value. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
          * @param {string} [dateLt] Filter less than the value. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
@@ -21781,7 +21793,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
          * @param {string} [underlyingTickerGte] Filter greater than or equal to the value.
          * @param {string} [underlyingTickerLt] Filter less than the value.
          * @param {string} [underlyingTickerLte] Filter less than or equal to the value.
-         * @param {string} [date] The trading date the open interest applies to (formatted as YYYY-MM-DD). Value must be formatted \&#39;yyyy-mm-dd\&#39;.
+         * @param {string} [date] The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
          * @param {string} [dateGt] Filter greater than the value. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
          * @param {string} [dateGte] Filter greater than or equal to the value. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
          * @param {string} [dateLt] Filter less than the value. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
@@ -24660,7 +24672,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
          * @param {number} [priceToFreeCashFlowGte] Filter greater than or equal to the value. Value must be a floating point number.
          * @param {number} [priceToFreeCashFlowLt] Filter less than the value. Value must be a floating point number.
          * @param {number} [priceToFreeCashFlowLte] Filter less than or equal to the value. Value must be a floating point number.
-         * @param {number} [dividendYield] Dividend yield, calculated as annual dividends per share divided by stock price, measuring the income return on investment. Value must be a floating point number.
+         * @param {number} [dividendYield] Dividend yield, calculated as the sum of regular cash dividends per share with an ex-dividend date in the trailing twelve months, divided by the latest close price. Special, supplemental, and irregular dividends are excluded so the value reflects the recurring payout, and amounts are split-adjusted to the current share basis. Because it is a trailing measure it reflects dividends actually paid over the prior year, so it lags a recent dividend increase or cut until a full year has elapsed. In a small number of cases the trailing-year window contains one more or one fewer payment than the stated payment frequency, slightly over- or understating the yield. Not populated for securities that lack a common-share count, such as preferred shares and warrants. Value must be a floating point number.
          * @param {number} [dividendYieldGt] Filter greater than the value. Value must be a floating point number.
          * @param {number} [dividendYieldGte] Filter greater than or equal to the value. Value must be a floating point number.
          * @param {number} [dividendYieldLt] Filter less than the value. Value must be a floating point number.
@@ -25505,7 +25517,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * Get the open, close and afterhours prices of a stock symbol on a certain date. 
+         * Get the open, close, pre-market, after-hours and overnight prices of a stock symbol on a certain date. 
          * @summary Daily Open/Close
          * @param {string} stocksTicker Specify a case-sensitive ticker symbol. For example, AAPL represents Apple Inc.
          * @param {string} date The date of the requested open/close in the format YYYY-MM-DD.
@@ -25822,7 +25834,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * Get the most up-to-date market data for the current top 20 gainers or losers of the day in the stocks/equities markets. <br /> <br /> Top gainers are those tickers whose price has increased by the highest percentage since the previous day\'s close. Top losers are those tickers whose price has decreased by the highest percentage since the previous day\'s close. This output will only include tickers with a trading volume of 10,000 or more. <br /> <br /> Note: Snapshot data is cleared at 3:30am EST and gets populated as data is received from the exchanges. 
+         * Get the most up-to-date market data for the current top 20 gainers or losers of the day in the stocks/equities markets. <br /> <br /> Top gainers are those tickers whose price has increased by the highest percentage since the previous day\'s close. Top losers are those tickers whose price has decreased by the highest percentage since the previous day\'s close. This output will only include tickers with a trading volume of 10,000 or more. <br /> <br /> Note: Snapshot data is cleared daily before the overnight session opens at 9:00 PM ET and gets populated as data is received from the exchanges. 
          * @summary Gainers/Losers
          * @param {GetStocksSnapshotDirectionDirectionEnum} direction The direction of the snapshot results to return. 
          * @param {boolean} [includeOtc] Include OTC securities in the response. Default is false (don\&#39;t include OTC securities). 
@@ -25864,7 +25876,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * Get the most up-to-date market data for a single traded stock ticker. <br /> <br /> Note: Snapshot data is cleared at 3:30am EST and gets populated as data is received from the exchanges. This can happen as early as 4am EST. 
+         * Get the most up-to-date market data for a single traded stock ticker. <br /> <br /> Note: Snapshot data is cleared daily before the overnight session opens at 9:00 PM ET and gets populated as data is received from the exchanges. 
          * @summary Ticker
          * @param {string} stocksTicker Specify a case-sensitive ticker symbol. For example, AAPL represents Apple Inc.
          * @param {*} [options] Override http request option.
@@ -25901,7 +25913,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * Get the most up-to-date market data for all traded stock symbols. <br /> <br /> Note: Snapshot data is cleared at 3:30am EST and gets populated as data is received from the exchanges. This can happen as early as 4am EST. 
+         * Get the most up-to-date market data for all traded stock symbols. <br /> <br /> Note: Snapshot data is cleared daily before the overnight session opens at 9:00 PM ET and gets populated as data is received from the exchanges. 
          * @summary All Tickers
          * @param {Array<string>} [tickers] A case-sensitive comma separated list of tickers to get snapshots for. For example, AAPL,TSLA,GOOG. Empty string defaults to querying all tickers.
          * @param {boolean} [includeOtc] Include OTC securities in the response. Default is false (don\&#39;t include OTC securities). 
@@ -30888,7 +30900,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {string} [expirationDateGte] Filter greater than or equal to the value. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
          * @param {string} [expirationDateLt] Filter less than the value. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
          * @param {string} [expirationDateLte] Filter less than or equal to the value. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
-         * @param {string} [date] The trading date the open interest applies to (formatted as YYYY-MM-DD). Value must be formatted \&#39;yyyy-mm-dd\&#39;.
+         * @param {string} [date] The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
          * @param {string} [dateGt] Filter greater than the value. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
          * @param {string} [dateGte] Filter greater than or equal to the value. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
          * @param {string} [dateLt] Filter less than the value. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
@@ -30912,7 +30924,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {string} [underlyingTickerGte] Filter greater than or equal to the value.
          * @param {string} [underlyingTickerLt] Filter less than the value.
          * @param {string} [underlyingTickerLte] Filter less than or equal to the value.
-         * @param {string} [date] The trading date the open interest applies to (formatted as YYYY-MM-DD). Value must be formatted \&#39;yyyy-mm-dd\&#39;.
+         * @param {string} [date] The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
          * @param {string} [dateGt] Filter greater than the value. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
          * @param {string} [dateGte] Filter greater than or equal to the value. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
          * @param {string} [dateLt] Filter less than the value. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
@@ -31663,7 +31675,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {number} [priceToFreeCashFlowGte] Filter greater than or equal to the value. Value must be a floating point number.
          * @param {number} [priceToFreeCashFlowLt] Filter less than the value. Value must be a floating point number.
          * @param {number} [priceToFreeCashFlowLte] Filter less than or equal to the value. Value must be a floating point number.
-         * @param {number} [dividendYield] Dividend yield, calculated as annual dividends per share divided by stock price, measuring the income return on investment. Value must be a floating point number.
+         * @param {number} [dividendYield] Dividend yield, calculated as the sum of regular cash dividends per share with an ex-dividend date in the trailing twelve months, divided by the latest close price. Special, supplemental, and irregular dividends are excluded so the value reflects the recurring payout, and amounts are split-adjusted to the current share basis. Because it is a trailing measure it reflects dividends actually paid over the prior year, so it lags a recent dividend increase or cut until a full year has elapsed. In a small number of cases the trailing-year window contains one more or one fewer payment than the stated payment frequency, slightly over- or understating the yield. Not populated for securities that lack a common-share count, such as preferred shares and warrants. Value must be a floating point number.
          * @param {number} [dividendYieldGt] Filter greater than the value. Value must be a floating point number.
          * @param {number} [dividendYieldGte] Filter greater than or equal to the value. Value must be a floating point number.
          * @param {number} [dividendYieldLt] Filter less than the value. Value must be a floating point number.
@@ -31805,7 +31817,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Get the open, close and afterhours prices of a stock symbol on a certain date. 
+         * Get the open, close, pre-market, after-hours and overnight prices of a stock symbol on a certain date. 
          * @summary Daily Open/Close
          * @param {string} stocksTicker Specify a case-sensitive ticker symbol. For example, AAPL represents Apple Inc.
          * @param {string} date The date of the requested open/close in the format YYYY-MM-DD.
@@ -31891,7 +31903,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Get the most up-to-date market data for the current top 20 gainers or losers of the day in the stocks/equities markets. <br /> <br /> Top gainers are those tickers whose price has increased by the highest percentage since the previous day\'s close. Top losers are those tickers whose price has decreased by the highest percentage since the previous day\'s close. This output will only include tickers with a trading volume of 10,000 or more. <br /> <br /> Note: Snapshot data is cleared at 3:30am EST and gets populated as data is received from the exchanges. 
+         * Get the most up-to-date market data for the current top 20 gainers or losers of the day in the stocks/equities markets. <br /> <br /> Top gainers are those tickers whose price has increased by the highest percentage since the previous day\'s close. Top losers are those tickers whose price has decreased by the highest percentage since the previous day\'s close. This output will only include tickers with a trading volume of 10,000 or more. <br /> <br /> Note: Snapshot data is cleared daily before the overnight session opens at 9:00 PM ET and gets populated as data is received from the exchanges. 
          * @summary Gainers/Losers
          * @param {GetStocksSnapshotDirectionDirectionEnum} direction The direction of the snapshot results to return. 
          * @param {boolean} [includeOtc] Include OTC securities in the response. Default is false (don\&#39;t include OTC securities). 
@@ -31905,7 +31917,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Get the most up-to-date market data for a single traded stock ticker. <br /> <br /> Note: Snapshot data is cleared at 3:30am EST and gets populated as data is received from the exchanges. This can happen as early as 4am EST. 
+         * Get the most up-to-date market data for a single traded stock ticker. <br /> <br /> Note: Snapshot data is cleared daily before the overnight session opens at 9:00 PM ET and gets populated as data is received from the exchanges. 
          * @summary Ticker
          * @param {string} stocksTicker Specify a case-sensitive ticker symbol. For example, AAPL represents Apple Inc.
          * @param {*} [options] Override http request option.
@@ -31918,7 +31930,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Get the most up-to-date market data for all traded stock symbols. <br /> <br /> Note: Snapshot data is cleared at 3:30am EST and gets populated as data is received from the exchanges. This can happen as early as 4am EST. 
+         * Get the most up-to-date market data for all traded stock symbols. <br /> <br /> Note: Snapshot data is cleared daily before the overnight session opens at 9:00 PM ET and gets populated as data is received from the exchanges. 
          * @summary All Tickers
          * @param {Array<string>} [tickers] A case-sensitive comma separated list of tickers to get snapshots for. For example, AAPL,TSLA,GOOG. Empty string defaults to querying all tickers.
          * @param {boolean} [includeOtc] Include OTC securities in the response. Default is false (don\&#39;t include OTC securities). 
@@ -33774,7 +33786,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getStocksMACD(requestParameters.stockTicker, requestParameters.timestamp, requestParameters.timespan, requestParameters.adjusted, requestParameters.shortWindow, requestParameters.longWindow, requestParameters.signalWindow, requestParameters.seriesType, requestParameters.expandUnderlying, requestParameters.order, requestParameters.limit, requestParameters.timestampGte, requestParameters.timestampGt, requestParameters.timestampLte, requestParameters.timestampLt, options).then((request) => request(axios, basePath));
         },
         /**
-         * Get the open, close and afterhours prices of a stock symbol on a certain date. 
+         * Get the open, close, pre-market, after-hours and overnight prices of a stock symbol on a certain date. 
          * @summary Daily Open/Close
          * @param {DefaultApiGetStocksOpenCloseRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -33814,7 +33826,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getStocksSMA(requestParameters.stockTicker, requestParameters.timestamp, requestParameters.timespan, requestParameters.adjusted, requestParameters.window, requestParameters.seriesType, requestParameters.expandUnderlying, requestParameters.order, requestParameters.limit, requestParameters.timestampGte, requestParameters.timestampGt, requestParameters.timestampLte, requestParameters.timestampLt, options).then((request) => request(axios, basePath));
         },
         /**
-         * Get the most up-to-date market data for the current top 20 gainers or losers of the day in the stocks/equities markets. <br /> <br /> Top gainers are those tickers whose price has increased by the highest percentage since the previous day\'s close. Top losers are those tickers whose price has decreased by the highest percentage since the previous day\'s close. This output will only include tickers with a trading volume of 10,000 or more. <br /> <br /> Note: Snapshot data is cleared at 3:30am EST and gets populated as data is received from the exchanges. 
+         * Get the most up-to-date market data for the current top 20 gainers or losers of the day in the stocks/equities markets. <br /> <br /> Top gainers are those tickers whose price has increased by the highest percentage since the previous day\'s close. Top losers are those tickers whose price has decreased by the highest percentage since the previous day\'s close. This output will only include tickers with a trading volume of 10,000 or more. <br /> <br /> Note: Snapshot data is cleared daily before the overnight session opens at 9:00 PM ET and gets populated as data is received from the exchanges. 
          * @summary Gainers/Losers
          * @param {DefaultApiGetStocksSnapshotDirectionRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -33824,7 +33836,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getStocksSnapshotDirection(requestParameters.direction, requestParameters.includeOtc, options).then((request) => request(axios, basePath));
         },
         /**
-         * Get the most up-to-date market data for a single traded stock ticker. <br /> <br /> Note: Snapshot data is cleared at 3:30am EST and gets populated as data is received from the exchanges. This can happen as early as 4am EST. 
+         * Get the most up-to-date market data for a single traded stock ticker. <br /> <br /> Note: Snapshot data is cleared daily before the overnight session opens at 9:00 PM ET and gets populated as data is received from the exchanges. 
          * @summary Ticker
          * @param {DefaultApiGetStocksSnapshotTickerRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -33834,7 +33846,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getStocksSnapshotTicker(requestParameters.stocksTicker, options).then((request) => request(axios, basePath));
         },
         /**
-         * Get the most up-to-date market data for all traded stock symbols. <br /> <br /> Note: Snapshot data is cleared at 3:30am EST and gets populated as data is received from the exchanges. This can happen as early as 4am EST. 
+         * Get the most up-to-date market data for all traded stock symbols. <br /> <br /> Note: Snapshot data is cleared daily before the overnight session opens at 9:00 PM ET and gets populated as data is received from the exchanges. 
          * @summary All Tickers
          * @param {DefaultApiGetStocksSnapshotTickersRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -43372,7 +43384,7 @@ export interface DefaultApiGetOptionsV1OpenInterestRequest {
     readonly expirationDateLte?: string
 
     /**
-     * The trading date the open interest applies to (formatted as YYYY-MM-DD). Value must be formatted \&#39;yyyy-mm-dd\&#39;.
+     * The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
      * @type {string}
      * @memberof DefaultApiGetOptionsV1OpenInterest
      */
@@ -43470,7 +43482,7 @@ export interface DefaultApiGetOptionsV1OpenInterestUnderlyingRequest {
     readonly underlyingTickerLte?: string
 
     /**
-     * The trading date the open interest applies to (formatted as YYYY-MM-DD). Value must be formatted \&#39;yyyy-mm-dd\&#39;.
+     * The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session. Value must be formatted \&#39;yyyy-mm-dd\&#39;.
      * @type {string}
      * @memberof DefaultApiGetOptionsV1OpenInterestUnderlying
      */
@@ -46774,7 +46786,7 @@ export interface DefaultApiGetStocksFinancialsV1RatiosRequest {
     readonly priceToFreeCashFlowLte?: number
 
     /**
-     * Dividend yield, calculated as annual dividends per share divided by stock price, measuring the income return on investment. Value must be a floating point number.
+     * Dividend yield, calculated as the sum of regular cash dividends per share with an ex-dividend date in the trailing twelve months, divided by the latest close price. Special, supplemental, and irregular dividends are excluded so the value reflects the recurring payout, and amounts are split-adjusted to the current share basis. Because it is a trailing measure it reflects dividends actually paid over the prior year, so it lags a recent dividend increase or cut until a full year has elapsed. In a small number of cases the trailing-year window contains one more or one fewer payment than the stated payment frequency, slightly over- or understating the yield. Not populated for securities that lack a common-share count, such as preferred shares and warrants. Value must be a floating point number.
      * @type {number}
      * @memberof DefaultApiGetStocksFinancialsV1Ratios
      */
@@ -51982,7 +51994,7 @@ export class DefaultApi extends BaseAPI {
     }
 
     /**
-     * Get the open, close and afterhours prices of a stock symbol on a certain date. 
+     * Get the open, close, pre-market, after-hours and overnight prices of a stock symbol on a certain date. 
      * @summary Daily Open/Close
      * @param {DefaultApiGetStocksOpenCloseRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -52030,7 +52042,7 @@ export class DefaultApi extends BaseAPI {
     }
 
     /**
-     * Get the most up-to-date market data for the current top 20 gainers or losers of the day in the stocks/equities markets. <br /> <br /> Top gainers are those tickers whose price has increased by the highest percentage since the previous day\'s close. Top losers are those tickers whose price has decreased by the highest percentage since the previous day\'s close. This output will only include tickers with a trading volume of 10,000 or more. <br /> <br /> Note: Snapshot data is cleared at 3:30am EST and gets populated as data is received from the exchanges. 
+     * Get the most up-to-date market data for the current top 20 gainers or losers of the day in the stocks/equities markets. <br /> <br /> Top gainers are those tickers whose price has increased by the highest percentage since the previous day\'s close. Top losers are those tickers whose price has decreased by the highest percentage since the previous day\'s close. This output will only include tickers with a trading volume of 10,000 or more. <br /> <br /> Note: Snapshot data is cleared daily before the overnight session opens at 9:00 PM ET and gets populated as data is received from the exchanges. 
      * @summary Gainers/Losers
      * @param {DefaultApiGetStocksSnapshotDirectionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -52042,7 +52054,7 @@ export class DefaultApi extends BaseAPI {
     }
 
     /**
-     * Get the most up-to-date market data for a single traded stock ticker. <br /> <br /> Note: Snapshot data is cleared at 3:30am EST and gets populated as data is received from the exchanges. This can happen as early as 4am EST. 
+     * Get the most up-to-date market data for a single traded stock ticker. <br /> <br /> Note: Snapshot data is cleared daily before the overnight session opens at 9:00 PM ET and gets populated as data is received from the exchanges. 
      * @summary Ticker
      * @param {DefaultApiGetStocksSnapshotTickerRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -52054,7 +52066,7 @@ export class DefaultApi extends BaseAPI {
     }
 
     /**
-     * Get the most up-to-date market data for all traded stock symbols. <br /> <br /> Note: Snapshot data is cleared at 3:30am EST and gets populated as data is received from the exchanges. This can happen as early as 4am EST. 
+     * Get the most up-to-date market data for all traded stock symbols. <br /> <br /> Note: Snapshot data is cleared daily before the overnight session opens at 9:00 PM ET and gets populated as data is received from the exchanges. 
      * @summary All Tickers
      * @param {DefaultApiGetStocksSnapshotTickersRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
